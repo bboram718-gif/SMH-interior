@@ -598,6 +598,7 @@ body.printing #printView{display:block}
 .pv-bar button{border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;background:#4a4a46;color:#fff}
 .pv-bar .pv-go{background:#b8860b;font-weight:700}
 .pv-bar label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0 4px}
+.pv-bar select{border:0;border-radius:8px;padding:7px 8px;font-size:13px;font-family:inherit;background:#4a4a46;color:#fff;cursor:pointer}
 .pv-bar .pv-hint{flex-basis:100%;font-size:11.5px;color:#cfcfc9}
 .pv-paper{background:#fff;width:297mm;height:210mm;box-sizing:border-box;padding:6mm;margin:14px auto 40px;box-shadow:0 4px 24px rgba(0,0,0,.35);overflow:hidden}
 .pv-page{width:285mm;transform-origin:top left;-webkit-text-size-adjust:none;text-size-adjust:none;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#000}
@@ -3225,6 +3226,7 @@ function pvSub(e){return e.memo?`<div class="pv-sub">${esc(e.memo)}</div>`:'';}
 const PRINT_EX_STORE='smh_print_exclude_v1';
 let printEx=(()=>{try{return new Set(JSON.parse(localStorage.getItem(PRINT_EX_STORE)||'[]').map(String));}catch(e){return new Set();}})();
 let printPick=false,pvExSeen=null;
+let printFocus=null;   // 크게 볼 날 (null = 오늘). 인쇄 화면을 열 때마다 오늘로 돌아감
 function savePrintEx(){
   const ev=new Set(DATA.map(e=>'e:'+e.id)),td=new Set(TODOS.map(t=>'t:'+t.id));
   printEx=new Set([...printEx].filter(k=>ev.has(k)||td.has(k)));   // 지워진 일정·할일은 정리
@@ -3273,24 +3275,26 @@ function pvBottom(mon){
 }
 function renderPrint(){
   const t0=todayStr(),mon=printBase||mondayOf(t0);
+  if(printFocus&&printFocus<=t0)printFocus=null;   // 자정이 지나 고른 날이 오늘·지난날이 되면 오늘로
+  const focus=printFocus||t0;
   const days=w=>[0,1,2,3,4,5,6].map(i=>addDays(mon,w*7+i));
   pvExSeen=new Set();
   let tables='';
   for(let w=0;w<2;w++){   // 첫 주 = 크게(오늘 칸은 두 배 너비), 둘째 주 = 참고용으로 작게
-    const ds7=days(w),hide=ds=>printHidePast&&ds<t0;
+    const ds7=days(w),hide=ds=>printHidePast&&ds<focus;   // 크게 볼 날 이전 = 지난 날짜로 비움
     let rows=`<tr class="pv-h"><td></td>${ds7.map((ds,i)=>{const d=new Date(ds+'T12:00:00');
-      const cls=[i===5?'sat':i===6?'sun':'',ds===t0?'today':'',hide(ds)?'past':''].filter(Boolean).join(' ');
+      const cls=[i===5?'sat':i===6?'sun':'',ds===focus?'today':'',hide(ds)?'past':''].filter(Boolean).join(' ');
       return `<td class="${cls}">${hide(ds)?'':`${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})`}</td>`;}).join('')}</tr>`;
     rows+=`<tr class="pv-top"><td class="pv-lab"></td>${ds7.map(ds=>`<td class="pv-day" data-pvday="${ds}">${hide(ds)?'':pvTop(ds)}</td>`).join('')}</tr>`;
     rows+=`<tr class="pv-gray"><td class="pv-lab"></td>${ds7.map(ds=>`<td class="pv-day" data-pvday="${ds}">${hide(ds)?'':pvGray(ds)}</td>`).join('')}</tr>`;
     if(w===1)rows+=`<tr class="pv-bottom"><td colspan="5">${pvBottom(mon)}</td><td></td><td></td><td></td></tr>`;
-    const cols=ds7.map(ds=>w===0&&ds===t0?'<col style="width:24%">':'<col>').join('');
+    const cols=ds7.map(ds=>w===0&&ds===focus?'<col style="width:24%">':'<col>').join('');
     tables+=`<table class="pv-t pv-w${w+1}"><colgroup><col style="width:7mm">${cols}</colgroup>${rows}</table>`;
   }
   const end=addDays(mon,13),exN=pvExSeen.size;pvExSeen=null;
   PV.innerHTML=`<div class="pv-bar">
-      <button data-pvnav="-7">‹ 이전 주</button><button data-pvnav="0">이번 주</button><button data-pvnav="7">다음 주 ›</button>
-      <span style="margin:0 6px">${shortDate(mon)} – ${shortDate(end)}</span>
+      <span style="margin:0 6px 0 2px">${shortDate(mon)} – ${shortDate(end)}</span>
+      <label>크게 볼 날 <select id="pvFocus">${[...Array(14)].map((_,i)=>{const ds=addDays(t0,i),d=new Date(ds+'T12:00:00');return `<option value="${ds}"${ds===focus?' selected':''}>${i===0?'오늘 ':i===1?'내일 ':''}${shortDate(ds)} (${DOW[d.getDay()]})</option>`;}).join('')}</select></label>
       <label><input type="checkbox" id="pvHidePast"${printHidePast?' checked':''}>지난 날짜 비우기</label>
       <button data-pvpick="1"${printPick?' class="on"':''}>${printPick?'✓ 고르기 끝':'인쇄할 항목 고르기'}</button>
       ${printPick?'<button data-pvall="in">모두 넣기</button><button data-pvall="out">모두 빼기</button>':''}
@@ -3315,14 +3319,13 @@ function fitPrint(){
   fits(lo);page.style.transform=`scale(${lo})`;
 }
 function openPrint(){
-  printBase=mondayOf(fmt(cur));if(printBase<mondayOf(todayStr())&&wkKey(cur)===wkKey(new Date()))printBase=mondayOf(todayStr());
+  printFocus=null;
+  printBase=mondayOf(todayStr());   // 주 이동 버튼 없음: 항상 오늘이 있는 주부터 (다른 주는 '크게 볼 날'로)
   document.body.classList.add('printing');renderPrint();PV.scrollTop=0;
 }
-function closePrint(){printPick=false;document.body.classList.remove('printing');PV.innerHTML='';}
+function closePrint(){printPick=false;printFocus=null;document.body.classList.remove('printing');PV.innerHTML='';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-openprint]');if(b){e.stopPropagation();openPrint();}},true);
 PV.addEventListener('click',e=>{
-  const nav=e.target.closest('[data-pvnav]');
-  if(nav){const n=Number(nav.dataset.pvnav);printBase=n===0?mondayOf(todayStr()):addDays(printBase||mondayOf(todayStr()),n);renderPrint();return;}
   if(e.target.closest('[data-pvpick]')){printPick=!printPick;renderPrint();return;}
   const all=e.target.closest('[data-pvall]');
   if(all){const out=all.dataset.pvall==='out';PV.querySelectorAll('[data-pvex]').forEach(x=>{if(out)printEx.add(x.dataset.pvex);else printEx.delete(x.dataset.pvex);});savePrintEx();renderPrint();return;}
@@ -3335,6 +3338,7 @@ PV.addEventListener('click',e=>{
   }
   const day=e.target.closest('[data-pvday]');if(day){openDay(day.dataset.pvday);return;}
 });
+PV.addEventListener('change',e=>{if(e.target.id==='pvFocus'){const v=e.target.value;printFocus=v===todayStr()?null:v;printBase=mondayOf(v);renderPrint();return;}});
 PV.addEventListener('change',e=>{if(e.target.id==='pvHidePast'){printHidePast=e.target.checked;localStorage.setItem('smh_print_hidepast',printHidePast?'1':'0');renderPrint();}});
 /* ----- 팝업 닫기: 바깥을 눌러도 안 닫히고, 오른쪽 위 X(또는 취소·닫기)로만 닫는다 ----- */
 const SHEET_CLOSERS={
