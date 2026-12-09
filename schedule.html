@@ -37,14 +37,14 @@
 </script>
 <style>
 :root{
-  --bg:#faf9f6; --card:#ffffff; --line:#e7e4dc; --line2:#d3d0c7;
-  --ink:#2c2c2a; --ink2:#5f5e5a; --ink3:#888780;
+  --bg:#fbfbfa; --card:#ffffff; --line:#e3e3df; --line2:#cfcfc9;
+  --ink:#1f2329; --ink2:#4f5763; --ink3:#828a96;
   --gold:#b8860b; --gold-bg:#faf3e0; --black:#1a1a1a;
   --blue:#185fa5; --blue-bg:#e6f1fb;
   --teal:#0f6e56; --teal-bg:#e1f5ee;
   --coral:#993c1d; --coral-bg:#faece7;
   --purple:#534ab7; --purple-bg:#eeedfe;
-  --gray-bg:#f1efe8; --warn:#a35a00; --warn-bg:#fdf0db;
+  --gray-bg:#eeeeea; --warn:#a35a00; --warn-bg:#fdf0db;
   --shadow:0 1px 2px rgba(40,38,34,.04),0 2px 8px rgba(40,38,34,.04);
   --shadow-card:0 1px 3px rgba(40,38,34,.05);
   --radius:14px;
@@ -55,7 +55,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .wrap{max-width:1000px;margin:0 auto;padding:0 14px}
 
 /* header */
-.top{position:sticky;top:0;z-index:30;background:rgba(250,249,246,.92);backdrop-filter:saturate(1.4) blur(8px);
+.top{position:sticky;top:0;z-index:30;background:rgba(251,251,250,.92);backdrop-filter:saturate(1.4) blur(8px);
   padding:16px 0 0;border-bottom:1px solid var(--line);padding-top:calc(16px + env(safe-area-inset-top))}
 .top h1{font-size:17px;font-weight:700;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
 .logo{width:26px;height:26px;border-radius:7px;background:var(--black);color:var(--gold);
@@ -93,7 +93,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;min-width:660px;margin-bottom:0}
 .bcell{background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow-card);padding:7px 7px 8px;
   min-height:104px;cursor:pointer;transition:.1s;display:flex;flex-direction:column}
-.bcell:hover{border-color:var(--line2);background:#fcfbf8}
+.bcell:hover{border-color:var(--line2);background:#fbfbf9}
 .bcell.today{border-color:var(--gold);border-width:2px;background:var(--gold-bg)}
 .bcell.weekend .bhead{color:#b0746a}
 .bhead{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px;display:flex;gap:5px;align-items:baseline}
@@ -113,12 +113,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .scrollhint{display:none;font-size:11.5px;color:var(--ink3);text-align:center;margin:-4px 0 8px}
 
 /* weekly memo */
-.wmemo{background:#fcfbf7;border:1px dashed var(--line2);border-radius:10px;padding:10px 13px;margin:8px 0 18px;overflow:hidden}
+.wmemo{background:#fbfbf9;border:1px dashed var(--line2);border-radius:10px;padding:10px 13px;margin:8px 0 18px;overflow:hidden}
 .wmemo-h{font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:7px;display:flex;align-items:center;gap:5px}
 .wmemo-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .wmemo-scroll::-webkit-scrollbar{display:none}
 .wmemo-list{display:inline-block;min-width:100%}
-.wmemo-item{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13.5px;border-top:1px solid #eee6d6}
+.wmemo-item{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13.5px;border-top:1px solid #e6e6e2}
 .wmemo-item:first-of-type{border-top:none}
 .wmemo-item .wdot{color:var(--gold);flex-shrink:0}
 .wmemo-item .wtag{flex-shrink:0}
@@ -157,8 +157,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .cell{min-height:76px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
   padding:4px 3px;cursor:pointer;transition:.1s;overflow:hidden}
 .cell:nth-child(7n){border-right:none}
-.cell:hover{background:#fcfbf8}
-.cell.other{background:#f7f6f2;opacity:.5}
+.cell:hover{background:#fbfbf9}
+.cell.other{background:#f0f0ed;opacity:.5}
 .cell.today{background:var(--gold-bg)}
 .daynum{font-size:11px;color:var(--ink2);font-weight:500}
 .cell.today .daynum{color:var(--gold);font-weight:700}
@@ -331,7 +331,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 /* todo */
 .paste-box{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0 14px;overflow:hidden}
 .paste-h{padding:12px 15px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:7px}
-.paste-h:hover{background:#fcfbf8}
+.paste-h:hover{background:#fbfbf9}
 .paste-body{display:none;padding:0 15px 14px}
 .paste-body.open{display:block}
 .paste-body textarea{width:100%;min-height:130px;border:1px solid var(--line2);border-radius:9px;
@@ -376,7 +376,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .wk-가구{background:#efe7fb;color:#5a44b0}
 .wk-도배{background:#fdeede;color:#a76a18}
 .wk-바닥{background:#e6f0e0;color:#4d7a36}
-.wk-기타{background:#eeede8;color:#6a6862}
+.wk-기타{background:#eeeeea;color:#5f5f5a}
 .tag.wk{font-weight:600}
 .ev.wk-전기,.ev.wk-목공,.ev.wk-도장,.ev.wk-철거,.ev.wk-설비,.ev.wk-가구,.ev.wk-도배,.ev.wk-바닥,.ev.wk-기타{}
 
@@ -395,7 +395,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 /* 현장별 / 인부별 펼침 카드 */
 .wk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);margin-bottom:9px;overflow:hidden}
 .wk-card-h{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none}
-.wk-card-h:active{background:#fcfbf8}
+.wk-card-h:active{background:#fbfbf9}
 .wk-card-info{flex:1;min-width:0}
 .wk-card-name{font-size:15.5px;font-weight:600;color:var(--ink)}
 .wk-card-sub{font-size:12.5px;color:var(--ink3);margin-top:3px}
@@ -409,7 +409,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .wk-card-body.open{display:block}
 .wk-sub{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-top:1px solid var(--line)}
 .wk-sub:first-child{border-top:none}
-.wk-sub:hover{background:#fcfbf8}
+.wk-sub:hover{background:#fbfbf9}
 .wk-sub.paid{opacity:.6}
 .wk-sub-main{flex:1;min-width:0}
 .wk-sub-top{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -421,12 +421,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .wk-list{margin-top:10px}
 .wk-date-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-card);
   margin-bottom:10px;overflow:hidden}
-.wk-date-h{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#fcfbf8;
+.wk-date-h{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#fbfbf9;
   border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--gold)}
 .wk-date-count{font-size:11.5px;font-weight:600;color:var(--ink3)}
 .wk-list-card{background:var(--card);border-top:1px solid var(--line);overflow:hidden;cursor:pointer;transition:.1s}
 .wk-list-card:first-of-type{border-top:none}
-.wk-list-card:hover{background:#fcfbf8}
+.wk-list-card:hover{background:#fbfbf9}
 .wk-list-head{display:flex;align-items:center;gap:9px;padding:11px 13px}
 .wk-list-time{width:44px;flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
 .wk-list-main{flex:1;min-width:0}
@@ -435,7 +435,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 .wk-list-site-inline{font-size:13px;color:var(--ink3);min-width:0;overflow:hidden;text-overflow:ellipsis}
 .wk-list-more{width:16px;flex-shrink:0;text-align:right;color:var(--ink3);font-size:14px;line-height:1}
 .wk-list-card.open .wk-list-more{color:var(--gold);transform:rotate(180deg)}
-.wk-list-memo{display:none;border-top:1px solid var(--line);background:#fcfbf8;padding:10px 13px 12px}
+.wk-list-memo{display:none;border-top:1px solid var(--line);background:#fbfbf9;padding:10px 13px 12px}
 .wk-list-card.open .wk-list-memo{display:block}
 .wk-list-title{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
 .wk-list-item{font-size:13px;color:var(--ink2);line-height:1.55;padding:1px 0 1px 10px;position:relative}
@@ -534,7 +534,7 @@ button,input,select,textarea{font-family:inherit}
 .site-alias{padding:0 14px 8px;font-size:11.5px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .alias-chip{display:inline-flex;align-items:center;gap:1px;background:var(--gray-bg);border-radius:5px;padding:2px 2px 2px 7px;color:var(--ink2)}
 .alias-chip button{border:0;background:none;color:var(--ink3);font-size:11px;padding:1px 5px;cursor:pointer;line-height:1}
-.loose{margin-top:14px;border:1px dashed var(--line2);border-radius:var(--radius);background:#fcfbf7}
+.loose{margin-top:14px;border:1px dashed var(--line2);border-radius:var(--radius);background:#fbfbf9}
 .loose>summary{padding:12px 14px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer}
 .loose-help{font-size:12px;color:var(--ink3);padding:0 14px 8px;line-height:1.5}
 .loose-row{padding:10px 14px;border-top:1px solid var(--line)}
@@ -585,7 +585,7 @@ body.printing #printView{display:block}
 .pv-bar button{border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;background:#4a4a46;color:#fff}
 .pv-bar .pv-go{background:#b8860b;font-weight:700}
 .pv-bar label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0 4px}
-.pv-bar .pv-hint{flex-basis:100%;font-size:11.5px;color:#cfcdc5}
+.pv-bar .pv-hint{flex-basis:100%;font-size:11.5px;color:#cfcfc9}
 .pv-paper{background:#fff;width:297mm;height:210mm;box-sizing:border-box;padding:6mm;margin:14px auto 40px;box-shadow:0 4px 24px rgba(0,0,0,.35);overflow:hidden}
 .pv-page{width:285mm;transform-origin:top left;-webkit-text-size-adjust:none;text-size-adjust:none;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#000}
 .pv-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.6pt;line-height:1.32}
