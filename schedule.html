@@ -574,6 +574,19 @@ button,input,select,textarea{font-family:inherit}
 .dmemo-acts .dm-save{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
 .dmemo-hint{font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.5}
 .bdaily{color:var(--teal)!important}
+.dmemo-part{margin-top:4px}
+.dmemo-part+.dmemo-part{margin-top:10px}
+.dmemo-plab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.dmemo-plab small{font-weight:400;color:var(--ink3);font-size:11.5px;margin-left:4px}
+.dmemo-plab button{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink2);white-space:nowrap}
+.dmemo-ta.gray{background:#eef1f5;border-color:#c9d0da}
+.dmemo-grayh{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#5b6676;margin:9px 0 3px}
+.dmemo-grayh::after{content:"";flex:1;border-top:1px dashed #c9d0da}
+.dmemo .dl-gray{background:#eef1f5;border-radius:8px;padding:3px 6px}
+/* 팝업 닫기 X (바깥 터치로는 안 닫힘) */
+.sheet-x{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px -6px -28px auto;padding:0;border:0;border-radius:50%;background:var(--gray-bg);color:var(--ink2);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.sheet-x:active{background:var(--line2);color:var(--ink)}
+.ov .sheet h2{padding-right:38px}
 #keyov .sheet input{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:16px;margin:10px 0;font-family:inherit}
 #keyov .keymsg{font-size:13.5px;color:var(--ink2);line-height:1.6}
 #keyov .keyerr{font-size:13px;color:#b33e3e;margin-top:4px;min-height:1em}
@@ -594,15 +607,24 @@ body.printing #printView{display:block}
 .pv-t td.sat{background:#DDEBF7}.pv-t td.sun{background:#FCE4D6}
 .pv-t td.today{background:#FFE699;font-weight:700}
 .pv-t td.past{color:#aaa}
-.pv-t tr.pv-top td{height:30mm}
-.pv-t tr.pv-gray td{height:20mm;background:#D6DCE4}
+.pv-t tr.pv-gray td{background:#D6DCE4}
 .pv-t tr.pv-gray td.pv-lab{background:#fff}
-.pv-t tr.pv-memo td{height:4.6mm;padding:0;border-top:0.4pt dotted #999;border-bottom:0.4pt dotted #999}
-.pv-t tr.pv-memo.first td{border-top:0.6pt solid #000}
-.pv-t tr.pv-memo.last td{border-bottom:0.6pt solid #000}
+/* 첫 주(오늘이 있는 주)는 크게, 둘째 주는 참고용으로 작게 */
+.pv-w1 tr.pv-top td{height:64mm}
+.pv-w1 tr.pv-gray td{height:40mm}
+.pv-w2{margin-top:1.5mm}
+.pv-w2 tr.pv-top td{height:24mm}
+.pv-w2 tr.pv-gray td{height:16mm}
+.pv-w2 tr.pv-top .pv-l,.pv-w2 tr.pv-gray .pv-l{font-size:7.6pt}
+.pv-w2 tr.pv-top .pv-sub,.pv-w2 tr.pv-gray .pv-sub{font-size:7pt}
 .pv-t td.pv-lab{text-align:center;vertical-align:middle;font-size:7pt;color:#777;padding:0;writing-mode:vertical-rl;letter-spacing:2px}
-.pv-t tr.pv-memo td.pv-lab{border:0.6pt solid #000}
 .pv-t tr.pv-bottom td{height:34mm}
+/* 인쇄 항목 고르기 */
+.pv-bar button.on{background:#0f6e56}
+.pv-bar .pv-excount{color:#ffd36b}
+.pv-picking .pv-it{cursor:pointer;border-radius:1mm;outline:0.4mm solid #2e9e6e;outline-offset:-0.2mm;background:#eaf7f0;margin-bottom:0.5mm}
+.pv-picking .pv-it.ex{outline:0.4mm dashed #b5b5b5;background:#f3f3f3;opacity:.45}
+.pv-picking .pv-it.ex .pv-l,.pv-picking .pv-it.ex .pv-sub{text-decoration:line-through}
 .pv-l{white-space:pre-wrap;font-size:8.6pt}#printView,#printView *{-webkit-text-size-adjust:none;text-size-adjust:none}
 .pv-l.done{color:#888}
 .pv-l.red{color:#e00000}
@@ -2086,7 +2108,7 @@ function openDay(ds){
   dayov.classList.add("show");
 }
 document.getElementById("dayClose").onclick=()=>dayov.classList.remove("show");
-dayov.onclick=e=>{if(e.target===dayov)dayov.classList.remove("show");};
+// dayov.onclick=e=>{if(e.target===dayov)dayov.classList.remove("show");}; // 바깥 터치로 닫히지 않게 — X 버튼·닫기로만
 document.getElementById("dayList").addEventListener("click",e=>{
   const wa=e.target.closest("[data-wkadd]");
   if(wa){dayov.classList.remove("show");openWorkerModal(null,wa.dataset.wkadd);return;}
@@ -2121,7 +2143,7 @@ function openDetail(id){
 }
 function closeDetail(){dov.classList.remove("show");}
 document.getElementById("dvClose").onclick=closeDetail;
-dov.onclick=e=>{if(e.target===dov)closeDetail();};
+// dov.onclick=e=>{if(e.target===dov)closeDetail();}; // 바깥 터치로 닫히지 않게 — X 버튼·닫기로만
 document.getElementById("dvEdit").onclick=()=>{closeDetail();openModal(detailId);};
 document.getElementById("dvDone").onclick=()=>{
   const ev=DATA.find(x=>x.id===detailId);
@@ -2425,7 +2447,7 @@ function openWorkerDetail(id){
 }
 function closeWorkerDetail(){wdov.classList.remove("show");}
 document.getElementById("wdvClose").onclick=closeWorkerDetail;
-wdov.onclick=e=>{if(e.target===wdov)closeWorkerDetail();};
+// wdov.onclick=e=>{if(e.target===wdov)closeWorkerDetail();}; // 바깥 터치로 닫히지 않게 — X 버튼·닫기로만
 document.getElementById("wdvEdit").onclick=()=>{closeWorkerDetail();openWorkerModal(wDetailId);};
 document.getElementById("wdvPaid").onclick=()=>{
   const w=WORKERS.find(x=>x.id===wDetailId);if(!w)return;
@@ -3063,6 +3085,20 @@ function setDailyText(ds,text){
 const CHK_OPEN=/^(\s*)(?:□|☐|-?\s*\[ \])\s*/,CHK_DONE=/^(\s*)(?:☑|✓|✔|■|v\s|V\s|-?\s*\[[xXvV]\])\s*/;
 function lineKind(l){return CHK_DONE.test(l)?'done':CHK_OPEN.test(l)?'open':'text';}
 function lineBody(l){return lineKind(l)==='done'?l.replace(CHK_DONE,'$1'):lineKind(l)==='open'?l.replace(CHK_OPEN,'$1'):l;}
+/* 흰 칸 / 회색 칸: 시트 '데일리' 탭의 '내용' 한 칸에 같이 저장하고, [회색칸] 줄 아래를 회색 칸으로 본다
+   (시트·Apps Script는 그대로. 시트에서 보면 [회색칸] 줄로 나뉘어 보임) */
+const GRAY_MARK='[회색칸]',GRAY_RE=/^\s*\[회색칸\]\s*$/;
+function splitDaily(text){
+  const lines=String(text||'').split('\n'),i=lines.findIndex(l=>GRAY_RE.test(l));
+  if(i<0)return {top:lines.join('\n'),gray:'',topLines:lines,grayLines:[],grayStart:-1};
+  return {top:lines.slice(0,i).join('\n'),gray:lines.slice(i+1).join('\n'),topLines:lines.slice(0,i),grayLines:lines.slice(i+1),grayStart:i+1};
+}
+function joinDaily(top,gray){
+  top=String(top||'').replace(/\s+$/,'');gray=String(gray||'').replace(/^\s*\n/,'').replace(/\s+$/,'');
+  if(!gray.trim())return top;
+  return (top.trim()?top+'\n':'')+GRAY_MARK+'\n'+gray;
+}
+function dailyLineCount(ds){return dailyText(ds).split('\n').filter(l=>l.trim()&&!GRAY_RE.test(l)).length;}
 function toggleDailyLine(ds,i){
   const lines=dailyText(ds).split('\n');if(i<0||i>=lines.length)return;
   const l=lines[i],k=lineKind(l);if(k==='text')return;
@@ -3074,46 +3110,58 @@ function toggleDailyLine(ds,i){
 /* ----- 데일리 상세 메모: 화면 ----- */
 let dmemoEdit=null;            // 지금 고치고 있는 날짜
 const dmemoDraft={};           // 고치는 중인 글 (다른 기기 동기화로 화면이 다시 그려져도 안 날아가게)
+function dailyLineHTML(ds,l,i){
+  const k=lineKind(l);
+  if(k==='text')return l.trim()?`<div class="dl-text">${esc(l)}</div>`:'<div class="dl-gap"></div>';
+  return `<div class="dl-chk ${k}" data-dmemotoggle="${ds}" data-line="${i}"><span class="dl-box">${k==='done'?'✓':''}</span><span>${esc(lineBody(l).trim())}</span></div>`;
+}
 function dailyBodyHTML(ds){
   const text=dailyText(ds);
-  if(!text.trim())return `<div class="dmemo-empty" data-dmemoedit="${ds}">자재·전달사항·체크할 것을 적어두세요. A4 인쇄에도 그대로 나옵니다.</div>`;
-  return text.split('\n').map((l,i)=>{
-    const k=lineKind(l);
-    if(k==='text')return l.trim()?`<div class="dl-text">${esc(l)}</div>`:'<div class="dl-gap"></div>';
-    return `<div class="dl-chk ${k}" data-dmemotoggle="${ds}" data-line="${i}"><span class="dl-box">${k==='done'?'✓':''}</span><span>${esc(lineBody(l).trim())}</span></div>`;
-  }).join('');
+  if(!text.split('\n').some(l=>l.trim()&&!GRAY_RE.test(l)))return `<div class="dmemo-empty" data-dmemoedit="${ds}">자재·전달사항·체크할 것을 적어두세요. A4 인쇄에도 그대로 나옵니다.</div>`;
+  const p=splitDaily(text);
+  let h=p.top.trim()?p.topLines.map((l,i)=>dailyLineHTML(ds,l,i)).join(''):'';
+  if(p.gray.trim())h+=`<div class="dmemo-grayh">회색 칸</div><div class="dl-gray">${p.grayLines.map((l,j)=>dailyLineHTML(ds,l,p.grayStart+j)).join('')}</div>`;
+  return h;
 }
 function dailyBoxHTML(ds,title){
   const editing=dmemoEdit===ds,text=dailyText(ds);
   let body;
   if(editing){
-    const v=dmemoDraft[ds]!==undefined?dmemoDraft[ds]:text;
-    body=`<textarea class="dmemo-ta" data-dmemota="${ds}" rows="${Math.min(16,Math.max(6,v.split('\n').length+2))}" placeholder="예)&#10;□ 목공 자재 반입 & 작업 전달&#10;□ 타일 2종 1400*900 확인&#10;MK - 코너각대 묶음, 몰딩 발주">${esc(v)}</textarea>
-      <div class="dmemo-acts"><button data-dmemoins="${ds}">＋ □ 체크 줄</button><span style="flex:1"></span><button data-dmemocancel="${ds}">취소</button><button class="dm-save" data-dmemosave="${ds}">저장</button></div>
-      <div class="dmemo-hint">줄 앞에 □ 를 붙이면 체크 항목이 됩니다 (눌러서 ✓ 완료). 저장하면 시트 '데일리' 탭에 들어가고, A4 인쇄의 이 날 칸에 나옵니다.</div>`;
+    const p=splitDaily(text);
+    const top=dmemoDraft[ds+'|top']!==undefined?dmemoDraft[ds+'|top']:p.top;
+    const gray=dmemoDraft[ds+'|gray']!==undefined?dmemoDraft[ds+'|gray']:p.gray;
+    const rows=(v,min,max)=>Math.min(max,Math.max(min,v.split('\n').length+1));
+    body=`<div class="dmemo-part"><div class="dmemo-plab"><span>흰 칸<small>A4 날짜 칸 위쪽</small></span><button data-dmemoins="${ds}" data-part="top">＋ □ 체크 줄</button></div>
+      <textarea class="dmemo-ta" data-dmemota="${ds}" data-part="top" rows="${rows(top,5,14)}" placeholder="예)&#10;□ 목공 자재 반입 & 작업 전달&#10;□ 타일 2종 1400*900 확인">${esc(top)}</textarea></div>
+      <div class="dmemo-part"><div class="dmemo-plab"><span>회색 칸<small>A4 아래 회색 줄</small></span><button data-dmemoins="${ds}" data-part="gray">＋ □ 체크 줄</button></div>
+      <textarea class="dmemo-ta gray" data-dmemota="${ds}" data-part="gray" rows="${rows(gray,3,10)}" placeholder="예)&#10;MK - 코너각대 묶음, 몰딩 발주">${esc(gray)}</textarea></div>
+      <div class="dmemo-acts"><span style="flex:1"></span><button data-dmemocancel="${ds}">취소</button><button class="dm-save" data-dmemosave="${ds}">저장</button></div>
+      <div class="dmemo-hint">줄 앞에 □ 를 붙이면 체크 항목이 됩니다 (눌러서 ✓ 완료). 저장하면 시트 '데일리' 탭에 들어가고(회색 칸은 [회색칸] 줄 아래), A4 인쇄의 이 날 흰 칸·회색 칸에 각각 나옵니다.</div>`;
   }else body=dailyBodyHTML(ds);
-  return `<div class="dmemo"><div class="dmemo-h"><span>📝 ${esc(title||'상세 메모')}</span>${editing?'':`<button class="dmemo-editbtn" data-dmemoedit="${ds}">${text.trim()?'수정':'적기'}</button>`}</div>${body}</div>`;
+  return `<div class="dmemo"><div class="dmemo-h"><span>📝 ${esc(title||'상세 메모')}</span>${editing?'':`<button class="dmemo-editbtn" data-dmemoedit="${ds}">${dailyLineCount(ds)?'수정':'적기'}</button>`}</div>${body}</div>`;
 }
+function dmemoDraftClear(ds){delete dmemoDraft[ds+'|top'];delete dmemoDraft[ds+'|gray'];}
 function refreshDaily(){
   render();
   if(dayov.classList.contains('show')&&dayov.dataset.mode==='event'&&dayov.dataset.ds)openDay(dayov.dataset.ds);
 }
-document.addEventListener('input',e=>{const ta=e.target.closest&&e.target.closest('[data-dmemota]');if(ta)dmemoDraft[ta.dataset.dmemota]=ta.value;});
+document.addEventListener('input',e=>{const ta=e.target.closest&&e.target.closest('[data-dmemota]');if(ta)dmemoDraft[ta.dataset.dmemota+'|'+(ta.dataset.part||'top')]=ta.value;});
 document.addEventListener('click',e=>{
   const ed=e.target.closest('[data-dmemoedit]');
-  if(ed){e.stopPropagation();dmemoEdit=ed.dataset.dmemoedit;delete dmemoDraft[dmemoEdit];refreshDaily();
+  if(ed){e.stopPropagation();dmemoEdit=ed.dataset.dmemoedit;dmemoDraftClear(dmemoEdit);refreshDaily();
     setTimeout(()=>{const ta=document.querySelector(`#dayov.show [data-dmemota="${dmemoEdit}"]`)||V.querySelector(`[data-dmemota="${dmemoEdit}"]`);if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}},30);return;}
   const tg=e.target.closest('[data-dmemotoggle]');
   if(tg){e.stopPropagation();toggleDailyLine(tg.dataset.dmemotoggle,Number(tg.dataset.line));refreshDaily();return;}
   const sv=e.target.closest('[data-dmemosave]');
-  if(sv){e.stopPropagation();const ds=sv.dataset.dmemosave,ta=sv.closest('.dmemo').querySelector('textarea');
-    setDailyText(ds,ta?ta.value:'');dmemoEdit=null;delete dmemoDraft[ds];refreshDaily();return;}
+  if(sv){e.stopPropagation();const ds=sv.dataset.dmemosave,box=sv.closest('.dmemo');
+    const top=box.querySelector('textarea[data-part="top"]'),gray=box.querySelector('textarea[data-part="gray"]');
+    setDailyText(ds,joinDaily(top?top.value:'',gray?gray.value:''));dmemoEdit=null;dmemoDraftClear(ds);refreshDaily();return;}
   const cc=e.target.closest('[data-dmemocancel]');
-  if(cc){e.stopPropagation();const ds=cc.dataset.dmemocancel;dmemoEdit=null;delete dmemoDraft[ds];refreshDaily();return;}
+  if(cc){e.stopPropagation();const ds=cc.dataset.dmemocancel;dmemoEdit=null;dmemoDraftClear(ds);refreshDaily();return;}
   const ins=e.target.closest('[data-dmemoins]');
-  if(ins){e.stopPropagation();const ta=ins.closest('.dmemo').querySelector('textarea');if(!ta)return;
+  if(ins){e.stopPropagation();const part=ins.dataset.part||'top',ta=ins.closest('.dmemo').querySelector(`textarea[data-part="${part}"]`);if(!ta)return;
     const p=ta.selectionStart??ta.value.length,before=ta.value.slice(0,p),add=(before&&!before.endsWith('\n')?'\n':'')+'□ ';
-    ta.setRangeText(add,p,ta.selectionEnd??p,'end');ta.focus();dmemoDraft[ins.dataset.dmemoins]=ta.value;return;}
+    ta.setRangeText(add,p,ta.selectionEnd??p,'end');ta.focus();dmemoDraft[ins.dataset.dmemoins+'|'+part]=ta.value;return;}
 });
 
 /* ----- '오늘' 화면 → 날짜를 넘겨볼 수 있는 데일리 화면 ----- */
@@ -3158,8 +3206,7 @@ const _renderBoardV4=renderBoard;
 renderBoard=function(){
   _renderBoardV4();
   V.querySelectorAll('.bcell[data-date]').forEach(c=>{
-    const t=dailyText(c.dataset.date);if(!t.trim())return;
-    const n=t.split('\n').filter(l=>l.trim()).length;
+    const n=dailyLineCount(c.dataset.date);if(!n)return;
     c.insertAdjacentHTML('beforeend',`<div class="bmore bdaily" data-day="${c.dataset.date}">📝 메모 ${n}줄</div>`);
   });
   const ar=V.querySelector('.nav .arrows');
@@ -3174,9 +3221,26 @@ const PRINT_GRAY_KINDS=['발주','자재','배송'];   // 시간 없는 이 분�
 function mondayOf(ds){const d=new Date(ds+'T12:00:00');return addDays(ds,-((d.getDay()+6)%7));}
 function pvLabel(e){return (e.site||'(제목없음)')+(e.desc?' · '+e.desc:'');}
 function pvSub(e){return e.memo?`<div class="pv-sub">${esc(e.memo)}</div>`:'';}
-function pvDailyHTML(ds){
-  const text=dailyText(ds);if(!text.trim())return '';
-  return text.split('\n').map(l=>{
+/* 인쇄에 넣을 항목 고르기: 뺀 항목만 이 기기에 기억한다 (시트·캘린더·앱 화면은 그대로) */
+const PRINT_EX_STORE='smh_print_exclude_v1';
+let printEx=(()=>{try{return new Set(JSON.parse(localStorage.getItem(PRINT_EX_STORE)||'[]').map(String));}catch(e){return new Set();}})();
+let printPick=false,pvExSeen=null;
+function savePrintEx(){
+  const ev=new Set(DATA.map(e=>'e:'+e.id)),td=new Set(TODOS.map(t=>'t:'+t.id));
+  printEx=new Set([...printEx].filter(k=>ev.has(k)||td.has(k)));   // 지워진 일정·할일은 정리
+  try{localStorage.setItem(PRINT_EX_STORE,JSON.stringify([...printEx]));}catch(e){}
+}
+function pvIt(key,html){
+  const ex=printEx.has(key);
+  if(ex&&pvExSeen)pvExSeen.add(key);
+  if(ex&&!printPick)return '';
+  return `<div class="pv-it${ex?' ex':''}" data-pvex="${key}">${html}</div>`;
+}
+function pvDailyHTML(text){
+  const lines=String(text||'').split('\n');
+  while(lines.length&&!lines[0].trim())lines.shift();
+  while(lines.length&&!lines[lines.length-1].trim())lines.pop();
+  return lines.map(l=>{
     const k=lineKind(l);
     if(k==='text')return l.trim()?`<div class="pv-l">${esc(l)}</div>`:'<div class="pv-gap"></div>';
     return `<div class="pv-l${k==='done'?' done':''}">${esc((l.match(/^\s*/)||[''])[0])}${k==='done'?'✓':'□'} ${esc(lineBody(l).trim())}</div>`;
@@ -3185,49 +3249,59 @@ function pvDailyHTML(ds){
 function isTimed(e){return eventMode(e)==='time'&&!!e.time;}
 function pvTop(ds){
   const evs=evOf(ds).filter(e=>!isTimed(e)&&!PRINT_GRAY_KINDS.includes(e.kind));
-  const a=evs.map(e=>{const done=e.status==='완료';return `<div class="pv-l${done?' done':''}">${esc(pvLabel(e))}${e.date!==eventEnd(e)?' ↔':''}${done?' ✓':''}</div>${pvSub(e)}`;}).join('');
-  const b=pvDailyHTML(ds);
+  const a=evs.map(e=>{const done=e.status==='완료';return pvIt('e:'+e.id,`<div class="pv-l${done?' done':''}">${esc(pvLabel(e))}${e.date!==eventEnd(e)?' ↔':''}${done?' ✓':''}</div>${pvSub(e)}`);}).join('');
+  const b=pvDailyHTML(splitDaily(dailyText(ds)).top);
   return a+(a&&b?'<div class="pv-sep"></div>':'')+b;
 }
 function pvGray(ds){
   const evs=evOf(ds);
-  const timed=evs.filter(isTimed).map(e=>`<div class="pv-l red${e.status==='완료'?' done':''}">@ ${esc(e.time)}${e.endTime?'–'+esc(e.endTime):''} ${esc(pvLabel(e))}${e.status==='완료'?' ✓':''}</div>${pvSub(e)}`).join('');
-  const order=evs.filter(e=>!isTimed(e)&&PRINT_GRAY_KINDS.includes(e.kind)).map(e=>`<div class="pv-l${e.status==='완료'?' done':''}">${e.status==='완료'?'✓':'□'} ${esc(pvLabel(e))}</div>${pvSub(e)}`).join('');
-  return timed+order;
+  const timed=evs.filter(isTimed).map(e=>pvIt('e:'+e.id,`<div class="pv-l red${e.status==='완료'?' done':''}">@ ${esc(e.time)}${e.endTime?'–'+esc(e.endTime):''} ${esc(pvLabel(e))}${e.status==='완료'?' ✓':''}</div>${pvSub(e)}`)).join('');
+  const order=evs.filter(e=>!isTimed(e)&&PRINT_GRAY_KINDS.includes(e.kind)).map(e=>pvIt('e:'+e.id,`<div class="pv-l${e.status==='완료'?' done':''}">${e.status==='완료'?'✓':'□'} ${esc(pvLabel(e))}</div>${pvSub(e)}`)).join('');
+  const a=timed+order,b=pvDailyHTML(splitDaily(dailyText(ds)).gray);   // 상세 메모의 회색 칸
+  return a+(a&&b?'<div class="pv-sep"></div>':'')+b;
 }
 function pvBottom(mon){
   const todos=TODOS.filter(t=>!t.done&&!todoMoved(t)&&t.state!=='보류');
   const memos=[...weekMemos(wkKey(new Date(mon+'T12:00:00'))),...weekMemos(wkKey(new Date(addDays(mon,7)+'T12:00:00')))]
     .filter((e,i,a)=>e.status!=='완료'&&a.findIndex(x=>x.id===e.id)===i);
+  const memoH=memos.map(e=>pvIt('e:'+e.id,`<div class="pv-l">□ ${esc(pvLabel(e))}</div>${pvSub(e)}`)).join('');
+  const todoH=todos.map(t=>{const subs=(t.sub||[]).filter(Boolean);return pvIt('t:'+t.id,`<div class="pv-l">□ ${esc(t.text||'')}${t.site&&!String(t.text||'').includes(t.site)?' ('+esc(t.site)+')':''}</div>${subs.length?`<div class="pv-sub">${subs.map(s=>'□ '+esc(s)).join('  ')}</div>`:''}`);}).join('');
   let h='';
-  if(memos.length)h+=`<div class="pv-sec">날짜 미정 메모</div>`+memos.map(e=>`<div class="pv-item"><div class="pv-l">□ ${esc(pvLabel(e))}</div>${pvSub(e)}</div>`).join('');
-  if(todos.length)h+=`<div class="pv-sec"${memos.length?' style="margin-top:1.2mm"':''}>할 일</div>`+todos.map(t=>{const subs=(t.sub||[]).filter(Boolean);return `<div class="pv-item"><div class="pv-l">□ ${esc(t.text||'')}${t.site&&!String(t.text||'').includes(t.site)?' ('+esc(t.site)+')':''}</div>${subs.length?`<div class="pv-sub">${subs.map(s=>'□ '+esc(s)).join('  ')}</div>`:''}</div>`;}).join('');
+  if(memoH)h+=`<div class="pv-sec">날짜 미정 메모</div>`+memoH;
+  if(todoH)h+=`<div class="pv-sec"${memoH?' style="margin-top:1.2mm"':''}>할 일</div>`+todoH;
   return `<div class="pv-cols">${h}</div>`;
 }
 function renderPrint(){
   const t0=todayStr(),mon=printBase||mondayOf(t0);
   const days=w=>[0,1,2,3,4,5,6].map(i=>addDays(mon,w*7+i));
-  let rows='';
-  for(let w=0;w<2;w++){
+  pvExSeen=new Set();
+  let tables='';
+  for(let w=0;w<2;w++){   // 첫 주 = 크게(오늘 칸은 두 배 너비), 둘째 주 = 참고용으로 작게
     const ds7=days(w),hide=ds=>printHidePast&&ds<t0;
-    rows+=`<tr class="pv-h"><td></td>${ds7.map((ds,i)=>{const d=new Date(ds+'T12:00:00');
+    let rows=`<tr class="pv-h"><td></td>${ds7.map((ds,i)=>{const d=new Date(ds+'T12:00:00');
       const cls=[i===5?'sat':i===6?'sun':'',ds===t0?'today':'',hide(ds)?'past':''].filter(Boolean).join(' ');
       return `<td class="${cls}">${hide(ds)?'':`${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})`}</td>`;}).join('')}</tr>`;
     rows+=`<tr class="pv-top"><td class="pv-lab"></td>${ds7.map(ds=>`<td class="pv-day" data-pvday="${ds}">${hide(ds)?'':pvTop(ds)}</td>`).join('')}</tr>`;
     rows+=`<tr class="pv-gray"><td class="pv-lab"></td>${ds7.map(ds=>`<td class="pv-day" data-pvday="${ds}">${hide(ds)?'':pvGray(ds)}</td>`).join('')}</tr>`;
-    for(let k=0;k<3;k++)rows+=`<tr class="pv-memo${k===0?' first':''}${k===2?' last':''}">${k===0?'<td class="pv-lab" rowspan="3">메모</td>':''}${'<td></td>'.repeat(7)}</tr>`;
+    if(w===1)rows+=`<tr class="pv-bottom"><td colspan="5">${pvBottom(mon)}</td><td></td><td></td><td></td></tr>`;
+    const cols=ds7.map(ds=>w===0&&ds===t0?'<col style="width:24%">':'<col>').join('');
+    tables+=`<table class="pv-t pv-w${w+1}"><colgroup><col style="width:7mm">${cols}</colgroup>${rows}</table>`;
   }
-  rows+=`<tr class="pv-bottom"><td colspan="5">${pvBottom(mon)}</td><td></td><td></td><td></td></tr>`;
-  const end=addDays(mon,13);
+  const end=addDays(mon,13),exN=pvExSeen.size;pvExSeen=null;
   PV.innerHTML=`<div class="pv-bar">
       <button data-pvnav="-7">‹ 이전 주</button><button data-pvnav="0">이번 주</button><button data-pvnav="7">다음 주 ›</button>
       <span style="margin:0 6px">${shortDate(mon)} – ${shortDate(end)}</span>
       <label><input type="checkbox" id="pvHidePast"${printHidePast?' checked':''}>지난 날짜 비우기</label>
+      <button data-pvpick="1"${printPick?' class="on"':''}>${printPick?'✓ 고르기 끝':'인쇄할 항목 고르기'}</button>
+      ${printPick?'<button data-pvall="in">모두 넣기</button><button data-pvall="out">모두 빼기</button>':''}
+      ${exN?`<span class="pv-excount">인쇄에서 뺀 항목 ${exN}개</span>`:''}
       <span style="flex:1"></span>
       <button class="pv-go" data-pvprint="1">🖨 인쇄하기</button><button data-pvclose="1">닫기</button>
-      <div class="pv-hint">날짜 칸을 누르면 그날 일정·상세 메모를 고칠 수 있어요 · 인쇄 창에서 용지는 A4, 방향은 가로로 선택하세요</div>
+      <div class="pv-hint">${printPick
+        ?'초록 테두리는 인쇄되고, 흐리게 줄 그은 항목은 빠집니다 · 항목을 누를 때마다 넣기/빼기 · 고른 내용은 이 기기에 기억돼요'
+        :'날짜 칸을 누르면 그날 일정·상세 메모를 고칠 수 있어요 · 인쇄 창에서 용지는 A4, 방향은 가로로 선택하세요'}</div>
     </div>
-    <div class="pv-paper"><div class="pv-page"><table class="pv-t"><colgroup><col style="width:7mm">${'<col>'.repeat(7)}</colgroup>${rows}</table></div></div>`;
+    <div class="pv-paper"><div class="pv-page${printPick?' pv-picking':''}">${tables}</div></div>`;
   fitPrint();
 }
 function fitPrint(){
@@ -3244,16 +3318,40 @@ function openPrint(){
   printBase=mondayOf(fmt(cur));if(printBase<mondayOf(todayStr())&&wkKey(cur)===wkKey(new Date()))printBase=mondayOf(todayStr());
   document.body.classList.add('printing');renderPrint();PV.scrollTop=0;
 }
-function closePrint(){document.body.classList.remove('printing');PV.innerHTML='';}
+function closePrint(){printPick=false;document.body.classList.remove('printing');PV.innerHTML='';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-openprint]');if(b){e.stopPropagation();openPrint();}},true);
 PV.addEventListener('click',e=>{
   const nav=e.target.closest('[data-pvnav]');
   if(nav){const n=Number(nav.dataset.pvnav);printBase=n===0?mondayOf(todayStr()):addDays(printBase||mondayOf(todayStr()),n);renderPrint();return;}
-  if(e.target.closest('[data-pvprint]')){fitPrint();window.print();return;}
+  if(e.target.closest('[data-pvpick]')){printPick=!printPick;renderPrint();return;}
+  const all=e.target.closest('[data-pvall]');
+  if(all){const out=all.dataset.pvall==='out';PV.querySelectorAll('[data-pvex]').forEach(x=>{if(out)printEx.add(x.dataset.pvex);else printEx.delete(x.dataset.pvex);});savePrintEx();renderPrint();return;}
+  if(e.target.closest('[data-pvprint]')){if(printPick){printPick=false;renderPrint();}fitPrint();window.print();return;}
   if(e.target.closest('[data-pvclose]')){closePrint();return;}
+  if(printPick){   // 고르는 중에는 날짜 팝업을 열지 않고 항목만 넣고 뺀다
+    const it=e.target.closest('[data-pvex]');
+    if(it){const k=it.dataset.pvex;if(printEx.has(k))printEx.delete(k);else printEx.add(k);savePrintEx();renderPrint();}
+    return;
+  }
   const day=e.target.closest('[data-pvday]');if(day){openDay(day.dataset.pvday);return;}
 });
 PV.addEventListener('change',e=>{if(e.target.id==='pvHidePast'){printHidePast=e.target.checked;localStorage.setItem('smh_print_hidepast',printHidePast?'1':'0');renderPrint();}});
+/* ----- 팝업 닫기: 바깥을 눌러도 안 닫히고, 오른쪽 위 X(또는 취소·닫기)로만 닫는다 ----- */
+const SHEET_CLOSERS={
+  ov:()=>{promoteTodoId=null;closeModal();},
+  dov:()=>closeDetail(),
+  dayov:()=>dayov.classList.remove('show'),
+  tov:()=>closeTodoDetail(),
+  wov:()=>closeWorkerModal(),
+  wmov:()=>closeWorkerMemoModal(),
+  wdov:()=>closeWorkerDetail()
+};
+Object.keys(SHEET_CLOSERS).forEach(id=>{
+  const sh=v3el(id)&&v3el(id).querySelector('.sheet');
+  if(sh&&!sh.querySelector('.sheet-x'))sh.insertAdjacentHTML('afterbegin',`<button type="button" class="sheet-x" data-sheetx="${id}" aria-label="닫기" title="닫기">×</button>`);
+});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-sheetx]');if(x){e.stopPropagation();SHEET_CLOSERS[x.dataset.sheetx]();}});
+
 /* 앱 어디서든 내용이 바뀌어 화면을 다시 그리면 인쇄 화면도 다시 그림 */
 const _renderV5=render;
 render=function(){const r=_renderV5.apply(this,arguments);if(document.body.classList.contains('printing'))renderPrint();return r;};
