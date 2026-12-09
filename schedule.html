@@ -600,6 +600,7 @@ body.printing #printView{display:block}
 .pv-bar label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0 4px}
 .pv-bar select{border:0;border-radius:8px;padding:7px 8px;font-size:13px;font-family:inherit;background:#4a4a46;color:#fff;cursor:pointer}
 .pv-bar .pv-hint{flex-basis:100%;font-size:11.5px;color:#cfcfc9}
+@media(max-width:700px){.pv-bar{top:auto}}   /* 휴대폰: 위 막대는 위로 따라오지 않게(화면을 가리지 않게), 옆으로 넘겨도 왼쪽에 보이게 */
 .pv-paper{background:#fff;width:297mm;height:210mm;box-sizing:border-box;padding:6mm;margin:14px auto 40px;box-shadow:0 4px 24px rgba(0,0,0,.35);overflow:hidden}
 .pv-page{width:285mm;transform-origin:top left;-webkit-text-size-adjust:none;text-size-adjust:none;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#000}
 .pv-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.6pt;line-height:1.32}
@@ -3222,16 +3223,27 @@ const PRINT_GRAY_KINDS=['발주','자재','배송'];   // 시간 없는 이 분�
 function mondayOf(ds){const d=new Date(ds+'T12:00:00');return addDays(ds,-((d.getDay()+6)%7));}
 function pvLabel(e){return (e.site||'(제목없음)')+(e.desc?' · '+e.desc:'');}
 function pvSub(e){return e.memo?`<div class="pv-sub">${esc(e.memo)}</div>`:'';}
-/* 인쇄에 넣을 항목 고르기: 뺀 항목만 이 기기에 기억한다 (시트·캘린더·앱 화면은 그대로) */
-const PRINT_EX_STORE='smh_print_exclude_v1';
-let printEx=(()=>{try{return new Set(JSON.parse(localStorage.getItem(PRINT_EX_STORE)||'[]').map(String));}catch(e){return new Set();}})();
+/* 인쇄에 넣을 항목 고르기: 뺀 항목 목록을 시트 '데일리' 탭의 2000-01-01 줄 하나에 저장해
+   기기끼리 맞춘다 (휴대폰에서 고르고 컴퓨터에서 인쇄). Apps Script·시트 칸은 그대로. */
+const PRINT_EX_DATE='2000-01-01',PRINT_EX_HEAD='[앱 설정 · 지우지 마세요] A4 인쇄에서 뺀 항목:';
+function printExRead(){return new Set(dailyText(PRINT_EX_DATE).match(/\b[et]:\d+/g)||[]);}
+let printEx=printExRead();
 let printPick=false,pvExSeen=null;
 let printFocus=null;   // 크게 볼 날 (null = 오늘). 인쇄 화면을 열 때마다 오늘로 돌아감
 function savePrintEx(){
-  const ev=new Set(DATA.map(e=>'e:'+e.id)),td=new Set(TODOS.map(t=>'t:'+t.id));
-  printEx=new Set([...printEx].filter(k=>ev.has(k)||td.has(k)));   // 지워진 일정·할일은 정리
-  try{localStorage.setItem(PRINT_EX_STORE,JSON.stringify([...printEx]));}catch(e){}
+  // 정리: 이 기기에서 지운 항목, 한 달 넘게 지난 일정, 끝난 할 일 (모르는 ID는 다른 기기 것일 수 있어 남김)
+  const delE=readIdSet(DEL_EVENTS),delT=readIdSet(DEL_TODOS),old=addDays(todayStr(),-30);
+  printEx=new Set([...printEx].filter(k=>{
+    const id=k.slice(2);
+    if(k[0]==='e'){if(delE.has(id))return false;const e=DATA.find(x=>String(x.id)===id);return !(e&&e.date&&eventEnd(e)<old);}
+    if(delT.has(id))return false;const t=TODOS.find(x=>String(x.id)===id);return !(t&&t.done);
+  }));
+  setDailyText(PRINT_EX_DATE,printEx.size?PRINT_EX_HEAD+' '+[...printEx].join(' '):'');
 }
+/* 이 기기에만 저장돼 있던 예전 목록이 있으면 시트 줄로 한 번 옮긴다 */
+(function(){const OLD='smh_print_exclude_v1';let old=[];try{old=JSON.parse(localStorage.getItem(OLD)||'[]');}catch(e){}
+  if(Array.isArray(old)&&old.length){old.map(String).filter(k=>/^[et]:\d+$/.test(k)).forEach(k=>printEx.add(k));savePrintEx();}
+  localStorage.removeItem(OLD);})();
 function pvIt(key,html){
   const ex=printEx.has(key);
   if(ex&&pvExSeen)pvExSeen.add(key);
@@ -3278,6 +3290,7 @@ function renderPrint(){
   if(printFocus&&printFocus<=t0)printFocus=null;   // 자정이 지나 고른 날이 오늘·지난날이 되면 오늘로
   const focus=printFocus||t0;
   const days=w=>[0,1,2,3,4,5,6].map(i=>addDays(mon,w*7+i));
+  printEx=printExRead();   // 다른 기기에서 고른 것까지 (동기화로 받아온 최신)
   pvExSeen=new Set();
   let tables='';
   for(let w=0;w<2;w++){   // 첫 주 = 크게(오늘 칸은 두 배 너비), 둘째 주 = 참고용으로 작게
@@ -3292,6 +3305,7 @@ function renderPrint(){
     tables+=`<table class="pv-t pv-w${w+1}"><colgroup><col style="width:7mm">${cols}</colgroup>${rows}</table>`;
   }
   const end=addDays(mon,13),exN=pvExSeen.size;pvExSeen=null;
+  const keepX=PV.scrollLeft,keepY=PV.scrollTop;
   PV.innerHTML=`<div class="pv-bar">
       <span style="margin:0 6px 0 2px">${shortDate(mon)} – ${shortDate(end)}</span>
       <label>크게 볼 날 <select id="pvFocus">${[...Array(14)].map((_,i)=>{const ds=addDays(t0,i),d=new Date(ds+'T12:00:00');return `<option value="${ds}"${ds===focus?' selected':''}>${i===0?'오늘 ':i===1?'내일 ':''}${shortDate(ds)} (${DOW[d.getDay()]})</option>`;}).join('')}</select></label>
@@ -3302,11 +3316,12 @@ function renderPrint(){
       <span style="flex:1"></span>
       <button class="pv-go" data-pvprint="1">🖨 인쇄하기</button><button data-pvclose="1">닫기</button>
       <div class="pv-hint">${printPick
-        ?'초록 테두리는 인쇄되고, 흐리게 줄 그은 항목은 빠집니다 · 항목을 누를 때마다 넣기/빼기 · 고른 내용은 이 기기에 기억돼요'
+        ?'초록 테두리는 인쇄되고, 흐리게 줄 그은 항목은 빠집니다 · 항목을 누를 때마다 넣기/빼기 · 고른 내용은 시트에 저장돼 다른 기기에서도 똑같이 나와요'
         :'날짜 칸을 누르면 그날 일정·상세 메모를 고칠 수 있어요 · 인쇄 창에서 용지는 A4, 방향은 가로로 선택하세요'}</div>
     </div>
     <div class="pv-paper"><div class="pv-page${printPick?' pv-picking':''}">${tables}</div></div>`;
   fitPrint();
+  PV.scrollLeft=keepX;PV.scrollTop=keepY;   // 다시 그려도 보던 자리 그대로 (휴대폰에서 옆으로 넘겨 둔 위치)
 }
 function fitPrint(){
   const page=PV.querySelector('.pv-page');if(!page)return;
@@ -3318,10 +3333,12 @@ function fitPrint(){
   for(let i=0;i<10;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}
   fits(lo);page.style.transform=`scale(${lo})`;
 }
+/* 휴대폰처럼 화면이 좁으면 크게 볼 날 칸이 보이게 옆으로 넘겨 둔다 */
+function scrollToFocus(){const td=PV.querySelector('.pv-w1 tr.pv-h td.today');if(!td)return;const r=td.getBoundingClientRect(),pr=PV.getBoundingClientRect();if(r.right>pr.right||r.left<pr.left)PV.scrollLeft+=r.left-pr.left-12;}
 function openPrint(){
   printFocus=null;
   printBase=mondayOf(todayStr());   // 주 이동 버튼 없음: 항상 오늘이 있는 주부터 (다른 주는 '크게 볼 날'로)
-  document.body.classList.add('printing');renderPrint();PV.scrollTop=0;
+  document.body.classList.add('printing');renderPrint();PV.scrollTop=0;PV.scrollLeft=0;scrollToFocus();
 }
 function closePrint(){printPick=false;printFocus=null;document.body.classList.remove('printing');PV.innerHTML='';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-openprint]');if(b){e.stopPropagation();openPrint();}},true);
@@ -3338,7 +3355,7 @@ PV.addEventListener('click',e=>{
   }
   const day=e.target.closest('[data-pvday]');if(day){openDay(day.dataset.pvday);return;}
 });
-PV.addEventListener('change',e=>{if(e.target.id==='pvFocus'){const v=e.target.value;printFocus=v===todayStr()?null:v;printBase=mondayOf(v);renderPrint();return;}});
+PV.addEventListener('change',e=>{if(e.target.id==='pvFocus'){const v=e.target.value;printFocus=v===todayStr()?null:v;printBase=mondayOf(v);renderPrint();PV.scrollLeft=0;scrollToFocus();return;}});
 PV.addEventListener('change',e=>{if(e.target.id==='pvHidePast'){printHidePast=e.target.checked;localStorage.setItem('smh_print_hidepast',printHidePast?'1':'0');renderPrint();}});
 /* ----- 팝업 닫기: 바깥을 눌러도 안 닫히고, 오른쪽 위 X(또는 취소·닫기)로만 닫는다 ----- */
 const SHEET_CLOSERS={
