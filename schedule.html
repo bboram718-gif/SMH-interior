@@ -555,13 +555,82 @@ button,input,select,textarea{font-family:inherit}
 .tag.wk,.tag-mini[class*="wk-"]{display:none}
 .cust,.wk-card{border-left-width:4px}
 
+
+/* ===== 데일리 상세 메모 ===== */
+.dmemo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.dmemo-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.dmemo-editbtn{border:1px solid var(--line2);background:var(--bg);border-radius:8px;padding:4px 11px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.dmemo-empty{color:var(--ink3);font-size:13px;padding:8px 2px;cursor:pointer}
+.dmemo .dl-text{font-size:14px;line-height:1.55;white-space:pre-wrap;color:var(--ink);padding:1px 2px}
+.dmemo .dl-gap{height:7px}
+.dmemo .dl-chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;padding:5px 2px;cursor:pointer;border-radius:8px}
+.dmemo .dl-chk:active{background:var(--bg)}
+.dmemo .dl-box{flex:none;width:18px;height:18px;border:1.6px solid var(--ink3);border-radius:4px;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.dmemo .dl-chk.done .dl-box{background:var(--teal);border-color:var(--teal)}
+.dmemo .dl-chk.done>span:last-child{color:var(--ink3);text-decoration:line-through}
+.dmemo-ta{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:10px;padding:10px;font-size:15px;line-height:1.6;font-family:inherit;color:var(--ink);background:var(--bg);resize:vertical}
+.dmemo-acts{display:flex;gap:8px;margin-top:8px;align-items:center}
+.dmemo-acts button{border:1px solid var(--line2);background:var(--card);border-radius:9px;padding:8px 13px;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.dmemo-acts .dm-save{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.dmemo-hint{font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.5}
+.bdaily{color:var(--teal)!important}
+#keyov .sheet input{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:16px;margin:10px 0;font-family:inherit}
+#keyov .keymsg{font-size:13.5px;color:var(--ink2);line-height:1.6}
+#keyov .keyerr{font-size:13px;color:#b33e3e;margin-top:4px;min-height:1em}
+
+/* ===== A4 2주 인쇄 화면 ===== */
+#printView{position:fixed;inset:0;z-index:45;background:#8a8a86;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+body.printing #printView{display:block}
+.pv-bar{position:sticky;top:0;left:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 12px;background:#2c2c2a;color:#fff;font-size:13px}
+.pv-bar button{border:0;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;background:#4a4a46;color:#fff}
+.pv-bar .pv-go{background:#b8860b;font-weight:700}
+.pv-bar label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0 4px}
+.pv-bar .pv-hint{flex-basis:100%;font-size:11.5px;color:#cfcdc5}
+.pv-paper{background:#fff;width:297mm;height:210mm;box-sizing:border-box;padding:6mm;margin:14px auto 40px;box-shadow:0 4px 24px rgba(0,0,0,.35);overflow:hidden}
+.pv-page{width:285mm;transform-origin:top left;-webkit-text-size-adjust:none;text-size-adjust:none;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#000}
+.pv-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.6pt;line-height:1.32}
+.pv-t td{border:0.6pt solid #000;vertical-align:top;padding:0.8mm 1.2mm;word-break:keep-all;overflow-wrap:anywhere}
+.pv-t tr.pv-h td{height:4.6mm;text-align:center;vertical-align:middle;padding:0;font-size:8.6pt}
+.pv-t td.sat{background:#DDEBF7}.pv-t td.sun{background:#FCE4D6}
+.pv-t td.today{background:#FFE699;font-weight:700}
+.pv-t td.past{color:#aaa}
+.pv-t tr.pv-top td{height:30mm}
+.pv-t tr.pv-gray td{height:20mm;background:#D6DCE4}
+.pv-t tr.pv-gray td.pv-lab{background:#fff}
+.pv-t tr.pv-memo td{height:4.6mm;padding:0;border-top:0.4pt dotted #999;border-bottom:0.4pt dotted #999}
+.pv-t tr.pv-memo.first td{border-top:0.6pt solid #000}
+.pv-t tr.pv-memo.last td{border-bottom:0.6pt solid #000}
+.pv-t td.pv-lab{text-align:center;vertical-align:middle;font-size:7pt;color:#777;padding:0;writing-mode:vertical-rl;letter-spacing:2px}
+.pv-t tr.pv-memo td.pv-lab{border:0.6pt solid #000}
+.pv-t tr.pv-bottom td{height:34mm}
+.pv-l{white-space:pre-wrap;font-size:8.6pt}#printView,#printView *{-webkit-text-size-adjust:none;text-size-adjust:none}
+.pv-l.done{color:#888}
+.pv-l.red{color:#e00000}
+.pv-sub{white-space:pre-wrap;color:#555;padding-left:3mm;font-size:7.8pt}
+.pv-sep{border-top:0.4pt dashed #999;margin:0.8mm 0}
+.pv-gap{height:1.4mm}
+.pv-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:5mm;align-items:start}.pv-cols .pv-sec{grid-column:1/-1}
+.pv-sec{font-weight:700;font-size:7.8pt;color:#555;margin:0 0 0.6mm}
+.pv-day{cursor:pointer}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important}
+  body.printing>*:not(#printView){display:none!important}
+  body.printing #printView{position:static;overflow:visible;background:#fff}
+  .pv-bar{display:none!important}
+  .pv-paper{margin:0;box-shadow:none;height:209mm;page-break-after:avoid;break-after:avoid}
+  .pv-t td,.pv-paper{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.time-num{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.time-bad{border-color:#d33!important;background:#fdf0f0!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <h1><span class="logo">SMH</span> 일정 관리</h1>
-    <div class="sub">신명후 대표님 일정 <span id="syncBadge" style="color:var(--gold);font-size:11px"></span></div>
+    <div class="sub">대표님 일정 <span id="syncBadge" style="color:var(--gold);font-size:11px"></span></div>
     <div class="tabs">
       <button class="tab on" data-v="schedule">일정</button>
       <button class="tab" data-v="todo">할일</button>
@@ -650,7 +719,7 @@ button,input,select,textarea{font-family:inherit}
     </div>
     <div class="field"><label>현장 / 고객명</label>
       <div class="site-ac-wrap">
-        <input type="text" id="fSite" placeholder="예: 필복싱, 길성수 대표" autocomplete="off">
+        <input type="text" id="fSite" placeholder="예: OO아파트 101동, 홍길동 대표" autocomplete="off">
         <div class="site-ac-list" id="siteAcList"></div>
       </div>
     </div>
@@ -693,7 +762,7 @@ button,input,select,textarea{font-family:inherit}
     </div>
     <div class="field"><label>현장</label>
       <div class="site-ac-wrap">
-        <input type="text" id="wSite" placeholder="예: 필복싱, 롯데캐슬" autocomplete="off">
+        <input type="text" id="wSite" placeholder="예: OO아파트, OO상가" autocomplete="off">
         <div class="site-ac-list" id="wSiteAcList"></div>
       </div>
     </div>
@@ -755,39 +824,9 @@ function esc(s){
 let _idSeq=0;
 function uid(){return Date.now()*1000+(_idSeq=(_idSeq+1)%1000);}
 
-const SEED=[
-  {id:1,date:"2026-06-12",time:"10:30",site:"필복싱",desc:"방문",kind:"미팅",status:"예정",memo:""},
-  {id:2,date:"2026-06-12",time:"12:30",site:"원복철거",desc:"상세 실측",kind:"실측",status:"예정",memo:""},
-  {id:3,date:"2026-06-12",time:"16:00",site:"수명산 롯데캐슬",desc:"관리실",kind:"미팅",status:"예정",memo:""},
-  {id:4,date:"2026-06-12",time:"19:00",site:"길성수 대표",desc:"미팅",kind:"미팅",status:"예정",memo:"삼익 세라믹 / 샘플북 챙기기"},
-  {id:5,date:"2026-06-12",time:"",site:"효성 1811호",desc:"최정 정리 계약 / 집주인 연락",kind:"견적",status:"예정",memo:""},
-  {id:6,date:"2026-06-12",time:"",site:"성은교회",desc:"견적서",kind:"견적",status:"예정",memo:""},
-  {id:7,date:"2026-06-12",time:"",site:"당산현대",desc:"견적 정리",kind:"견적",status:"예정",memo:""},
-  {id:8,date:"2026-06-12",time:"",site:"임스네일",desc:"견적 정리 전달",kind:"견적",status:"예정",memo:""},
-  {id:9,date:"2026-06-13",time:"",site:"박세희 대표",desc:"따님 결혼식",kind:"기타",status:"예정",memo:""},
-  {id:10,date:"2026-06-13",time:"17:30",site:"강서K",desc:"진료",kind:"기타",status:"예정",memo:""},
-  {id:11,date:"2026-06-14",time:"",site:"수명산 롯데캐슬",desc:"동의서",kind:"기타",status:"예정",memo:""},
-  {id:12,date:"2026-06-14",time:"",site:"당산 이종환 이사",desc:"보수 - 마루/필름 보수, 조명 정리, 방충망 시공",kind:"공사",status:"예정",memo:"창고 배수구 / 렉산 처리 / 계단부 철거"},
-  {id:13,date:"2026-06-16",time:"",site:"BNI / BCD",desc:"",kind:"기타",status:"예정",memo:""},
-  {id:14,date:"2026-06-17",time:"14:00",site:"함형우 대표",desc:"1:1",kind:"미팅",status:"예정",memo:""},
-  {id:15,date:"2026-06-17",time:"13:30",site:"당산현대",desc:"자재 미팅",kind:"미팅",status:"예정",memo:"재훈형님 템바 마감"},
-  {id:16,date:"2026-06-18",time:"",site:"수명산 롯데캐슬",desc:"열린문 부분 보수",kind:"공사",status:"예정",memo:""},
-  {id:17,date:"2026-06-20",time:"09:00",site:"필복싱 신내",desc:"전기 조명",kind:"공사",status:"예정",memo:""},
-  {id:18,date:"2026-06-20",time:"",site:"롯데캐슬",desc:"오전 실측 [참조은]",kind:"실측",status:"예정",memo:""},
-  {id:19,date:"2026-06-25",time:"",site:"롯데캐슬",desc:"주방 시공 [참조은]",kind:"공사",status:"예정",memo:""},
-  {id:20,date:"",week:"2026-06-07",time:"",site:"성은교회",desc:"견적서 전달",kind:"견적",status:"예정",memo:""},
-  {id:21,date:"",week:"2026-06-07",time:"",site:"임스네일",desc:"견적 정리 전달",kind:"견적",status:"예정",memo:""},
-  {id:22,date:"",week:"2026-06-14",time:"",site:"재훈형님",desc:"템바 마감 확인",kind:"공사",status:"예정",memo:""},
-];
+const SEED=[];   // 예전 6월 예시 일정 (실제 이름이 있어 공개 페이지에서 지움)
 
-const SITE_INFO={
-  "필복싱":{customer:"",note:"짐 신내역점 부분 견적\n기존 간접등 제거 / 레일 조명으로 조도 확보\n샤워장 가벽 확장 후 샤워부스 최대 4개 / 호실별 사용 구조"},
-  "성은교회":{customer:"",note:"주차장~외부 공간 사용 희망\n1차 누수 보수 급선무, 내부 창고 공간 분리 후 방수\n창고 분리[도어] / 천장 보수 후 도장\n조명 교체 / 페인트 손상부 보수\n렉산·유리창 노후부 필름 정리, 알루미늄 프레임 유지\n바닥 우레탄 도장 상태, 데코타일 등 시공 희망\n주차장 셔터 철거 후 도어 정리 희망"},
-  "조경민 대표":{customer:"조경민 대표",note:"도어 손잡이/방문 스토퍼, 걸레받이 보수\n내부 합지 도배 / 석고보드 파손부 보수\n강화마루 조정 / 주방 오염부 교체\n경첩 조정 및 보수"},
-  "베티문 네일샵":{customer:"",note:"기존 단 25cm 올림 (계단식, 의자쪽만)\n수납 서랍형 제작, 비교견적 2~3업체\n좌측장·우측장 둘다 기형장, 시공 공간 필요\n콘센트 위치이동 / 스텐·대리석 상판 교체\n5월 희망~7월 이내"},
-  "신촌푸르지오 44A":{customer:"신애님",note:"4인가구(6세·2세) / 9월10일~ 2개월 / 11월 입주\n개방감 있게, 따뜻한 화이트, 청소 적은 스타일\n안방화장실 확장 욕조+건식+놀이공간 / 거실화장실 조적 샤워부스\n가구: 세로 붙박이장, 안방 가로 붙박이장, 화장대 X\n안방 놀이방 슬라이딩 도어 / 시스템 에어컨 단내림\n주방 대면형 아일랜드, 세라믹 상판, 냉장고 2통\n중문 개방감 / 원목마루 희망(예산 따라) / 디아망 느낌 도배"},
-  "원복철거":{customer:"탑부동산",note:"솔밭공원 옆 970평 철거 (지하~4층, 이마트 제외 전체)\n스프링쿨러·소방 기본배선 남기고 철거\n메인 분전반 제외 전체 철거\nB1~2층 엘베 유지 / 지하 펌프실·기계실 유지\n외부 CCTV·이마트 설비 피해 최소화 / 바닥 전부 철거"},
-};
+const SITE_INFO={};   // 예전 예시 현장 (실제 이름이 있어 공개 페이지에서 지움)
 const SITE_SAMPLE=JSON.parse(JSON.stringify(SITE_INFO));   // 예전 기본 예시 현장 (시트에 올리지 않는 용도로만 씀)
 
 const SITE_STORE="smh_sites_v1";
@@ -821,16 +860,7 @@ function saveSites(){
 loadSites();
 
 const TODO_STORE="smh_todos_v1";
-const TODO_SEED=[
-  {id:101,text:"EK이종환 이사님 요청사항 전달",site:"EK이종환",sub:["계단 제작 요청"],kind:"기타",done:false},
-  {id:102,text:"BCD 초대 멤버 연락",site:"BCD",sub:[],kind:"미팅",done:false},
-  {id:103,text:"121 문유경 대표님",site:"문유경",sub:[],kind:"미팅",done:false},
-  {id:104,text:"철거견적 연락",site:"",sub:[],kind:"견적",done:false},
-  {id:105,text:"한샘부동산 마루 보수 연락",site:"한샘부동산",sub:[],kind:"공사",done:false},
-  {id:106,text:"효성 견적 수정 [신발장 제거]",site:"효성",sub:["제품 샘플링 전달"],kind:"견적",done:false},
-  {id:107,text:"성은교회 / 열린문 교회",site:"성은교회",sub:[],kind:"기타",done:false},
-  {id:108,text:"필복싱짐",site:"필복싱",sub:["6M × 9M"],kind:"실측",done:false},
-];
+const TODO_SEED=[];   // 예전 예시 할일 (실제 이름이 있어 공개 페이지에서 지움)
 
 /* ===== 작업자(인건비) 데이터 ===== */
 const WORKER_KINDS=["전기","목공","도장","철거","설비","가구","도배","바닥","기타"];
@@ -850,6 +880,9 @@ const DIRTY_WORKERS="smh_dirty_workers_v1";
 const DEL_EVENTS="smh_deleted_events_v1";
 const DEL_TODOS="smh_deleted_todos_v1";
 const DEL_WORKERS="smh_deleted_workers_v1";
+/* ===== 데일리 상세 메모 (날짜별, 시트 '데일리') ===== */
+const DAILY_STORE="smh_daily_v1",DIRTY_DAILY="smh_dirty_daily_v1",DEL_DAILY="smh_deleted_daily_v1";
+let DAILY=(()=>{try{const s=localStorage.getItem(DAILY_STORE);if(s)return JSON.parse(s);}catch(e){}return [];})();
 function markDirty(key){localStorage.setItem(key,"1");}
 function clearDirty(key){localStorage.removeItem(key);}
 function isDirty(key){return localStorage.getItem(key)==="1";}
@@ -887,7 +920,7 @@ let syncState="";  // "", "loading", "saving", "ok", "error"
 function setSync(s){syncState=s;const el=document.getElementById("syncBadge");if(el)el.textContent=syncLabel();}
 function syncLabel(){return {loading:"불러오는 중…",saving:"저장 중…",ok:"동기화됨",saved:"저장 완료",
   savedCal:"저장 완료 · 캘린더는 곧 반영",errorSave:"저장 안 됨 · 다시 시도 중",errorLoad:"불러오기 실패 · 다시 시도 중",
-  error:"동기화 실패(로컬 저장됨)"}[syncState]||"";}
+  error:"동기화 실패(로컬 저장됨)",auth:"비밀번호 필요 · 이 기기에만 저장됨"}[syncState]||"";}
 /* 시트에 글자로 쓴 날짜: 2026-11-04 / 2026.11.4 / 2026년 11월 4일 / 11/4 / 11월 4일(화). 연도가 없으면 올해(반년 넘게 지났으면 내년) */
 function looseDate(s){
   let m=s.match(/^(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?\s*\.?\s*(\(.\))?$/),y,mo,d;
@@ -994,6 +1027,7 @@ function hasContent(c,o){
   if(c.sheet==="일정")return [o.date,o.week,o.site,o.desc,o.memo].some(filledVal);
   if(c.sheet==="할일")return [o.text,o.site,o.desc,o.memo].some(filledVal)||(Array.isArray(o.sub)&&o.sub.some(filledVal));
   if(c.sheet==="작업자")return [o.worker,o.date,o.site,o.memo].some(filledVal);
+  if(c.sheet==="데일리")return filledVal(o.text);
   return filledVal(o.name);
 }
 function validId(id){
@@ -1017,20 +1051,26 @@ function sheetFetch(opts,ms){
   return fetch(SHEET_API,Object.assign({cache:"no-store"},ctl?{signal:ctl.signal}:{},opts||{}))
     .finally(()=>{if(t)clearTimeout(t);});
 }
+/* ===== 비밀번호 =====
+ * 시트 연결(Code.gs v5)은 비밀번호가 맞는 요청만 받는다. 기기마다 처음 한 번 입력하면 이 기기에 기억한다.
+ * 페이지 자체에는 비밀번호도 데이터도 들어 있지 않아서, 공개 저장소에 올려도 안전하다. */
+const KEY_STORE="smh_app_key_v1";
+function appKey(){return localStorage.getItem(KEY_STORE)||"";}
+function authError(msg){const e=new Error(msg);e.auth=true;return e;}
 async function fetchSheetJson(){
-  const res=await sheetFetch({},30000);
-  if(!res.ok)throw new Error("HTTP "+res.status);
-  const j=await res.json();
+  const j=await postJson({action:"read"},30000);
   if(!j||typeof j!=="object"||j.error)throw new Error("시트 응답 오류");
   return j;
 }
-async function postJson(body){
+async function postJson(body,ms){
+  if(!appKey())throw authError("auth: no local key");
   const res=await sheetFetch({method:"POST",
     headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify(body)},90000);
+    body:JSON.stringify(Object.assign({key:appKey()},body))},ms||90000);
   if(!res.ok)throw new Error("HTTP "+res.status);
   const text=await res.text();
   let j=null;try{j=JSON.parse(text);}catch(e){}
+  if(j&&typeof j==="object"&&/^auth/.test(String(j.error||"")))throw authError(String(j.error));
   if(j&&typeof j==="object")return j;
   if(/<html|<!doctype/i.test(text))throw new Error("Apps Script 오류 페이지");   // 스크립트 오류는 200 + HTML로 돌아온다
   return {};
@@ -1072,7 +1112,10 @@ const SYNC_COLLS=[
     get:()=>Object.entries(SITE_INFO).map(([name,info])=>Object.assign({},info,{name})),
     set:list=>{const o={};list.forEach(s=>{o[s.name]=s;});replaceSiteInfo(o);saveSitesLocal();pruneSiteOrder();},
     key:o=>o.name,idCell:k=>k,ok:o=>!!(o&&o.name),
-    from:r=>rowToSite(r),to:o=>siteToRow(o.name,o)}
+    from:r=>rowToSite(r),to:o=>siteToRow(o.name,o)},
+  {sheet:"데일리",dirty:DIRTY_DAILY,del:DEL_DAILY,store:DAILY_STORE,
+    samples:()=>[],get:()=>DAILY,set:v=>{DAILY=v;},key:o=>o.date,idCell:k=>k,ok:o=>!!(o&&dateOnly(o.date)),
+    from:r=>({date:normDate(r["날짜"]),text:String(r["내용"]||"")}),to:o=>({"날짜":o.date,"내용":o.text||""})}
 ];
 function loadSyncBase(){try{return JSON.parse(localStorage.getItem(SYNC_BASE_STORE)||"{}")||{};}catch(e){return {};}}
 function saveSyncBase(b){try{localStorage.setItem(SYNC_BASE_STORE,JSON.stringify(b));}catch(e){}}
@@ -1227,6 +1270,9 @@ async function runSync(){
     again=await syncOnce();
     syncFailCount=0;lastSyncOk=Date.now();
   }catch(err){
+    if(err&&err.auth){   // 비밀번호가 없거나 틀림: 다시 시도하지 않고 비밀번호를 물어봄 (고친 내용은 이 기기에 남아 있음)
+      syncBusy=false;setSync("auth");askAppKey(String(err.message||""));return;
+    }
     setSync(syncRoundSaving?"errorSave":"errorLoad");
     syncFailCount++;
     const wait=Math.min(300000,30000*Math.pow(2,syncFailCount-1));   // 30초 → 1분 → 2분 … 최대 5분
@@ -1774,7 +1820,7 @@ function renderTodo(){
   let html=`<div class="paste-box">
     <div class="paste-h" id="pasteToggle"><span>📋</span> 노트 붙여넣기로 한 번에 정리 <span style="margin-left:auto">${pasteOpen?"▴":"▾"}</span></div>
     <div class="paste-body ${pasteOpen?'open':''}">
-      <textarea id="pasteArea" placeholder="핸드폰 노트 내용을 그대로 붙여넣고 [정리]를 누르세요.&#10;&#10;예:&#10;[ ] EK이종환 이사님 요청사항 전달&#10;[ ] > 계단 제작 요청&#10;[ ] 효성 견적 수정">${esc(pastePreview?pastePreview.raw:(localStorage.getItem('smh_paste_draft')||""))}</textarea>
+      <textarea id="pasteArea" placeholder="핸드폰 노트 내용을 그대로 붙여넣고 [정리]를 누르세요.&#10;&#10;예:&#10;[ ] OO 대표님 요청사항 전달&#10;[ ] > 계단 제작 요청&#10;[ ] OO아파트 견적 수정">${esc(pastePreview?pastePreview.raw:(localStorage.getItem('smh_paste_draft')||""))}</textarea>
       <div class="paste-btns">
         <button class="btn" id="pasteClear">지우기</button>
         <button class="btn go" id="pasteGo">정리하기</button>
@@ -2960,6 +3006,299 @@ renderCust=withColorCache(renderCust);
 /* 앱이 직접 화면을 다시 그리면, 동기화가 미뤄둔 다시 그리기는 필요 없음 */
 const _renderBeforeSync=withColorCache(render);
 render=function(){_renderDeferred=false;return _renderBeforeSync.apply(this,arguments);};
+
+
+/* =====================================================================
+ * v5 추가: 비밀번호 · 데일리 상세 메모 · A4 2주 인쇄
+ * ===================================================================== */
+
+/* ----- 비밀번호 입력창 ----- */
+document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="keyov"><div class="sheet">
+  <h2 style="margin-bottom:8px">비밀번호</h2>
+  <div class="keymsg" id="keyMsg"></div>
+  <input type="password" id="keyInput" autocomplete="current-password" placeholder="비밀번호 입력">
+  <div class="keyerr" id="keyErr"></div>
+  <div class="acts" style="position:static;border:0;padding:6px 0 0"><button class="btn" id="keyOk" style="flex:1;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600">확인</button></div>
+</div></div>`);
+const keyov=v3el('keyov');
+function askAppKey(reason){
+  const msg=v3el('keyMsg'),err=v3el('keyErr');
+  if(/no key set/.test(reason)){
+    msg.innerHTML='시트 연결 쪽 비밀번호(APP_KEY)가 아직 설정되지 않았습니다.<br>Apps Script의 스크립트 속성에 APP_KEY를 넣은 뒤 아래에 같은 비밀번호를 입력해 주세요.';err.textContent='';
+  }else if(/wrong key/.test(reason)){
+    msg.innerHTML='일정 시트에 연결하려면 비밀번호가 필요합니다.';err.textContent='비밀번호가 맞지 않습니다. 다시 입력해 주세요.';
+  }else{
+    msg.innerHTML='이 기기에서 처음 여는 경우 비밀번호를 한 번 입력해 주세요.<br>다음부터는 이 기기에서 자동으로 연결됩니다.';err.textContent='';
+  }
+  v3el('keyInput').value='';
+  keyov.classList.add('show');
+  setTimeout(()=>v3el('keyInput').focus(),50);
+}
+function submitAppKey(){
+  const v=v3el('keyInput').value.trim();
+  if(!v){v3el('keyErr').textContent='비밀번호를 입력해 주세요.';return;}
+  localStorage.setItem(KEY_STORE,v);
+  keyov.classList.remove('show');
+  setSync('loading');scheduleSync(0);
+}
+v3el('keyOk').onclick=submitAppKey;
+v3el('keyInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitAppKey();});
+
+/* ----- 데일리 상세 메모: 데이터 ----- */
+function dailyText(ds){const d=DAILY.find(x=>x.date===ds);return d?String(d.text||''):'';}
+function setDailyText(ds,text){
+  text=String(text||'').replace(/\s+$/,'');
+  const del=readIdSet(DEL_DAILY);
+  if(!text.trim()){
+    if(DAILY.some(x=>x.date===ds))markDeleted(DEL_DAILY,ds);
+    DAILY=DAILY.filter(x=>x.date!==ds);
+  }else{
+    if(del.has(ds)){del.delete(ds);writeIdSet(DEL_DAILY,del);}   // 지웠던 날짜에 다시 적으면 삭제 기록을 지움
+    const d=DAILY.find(x=>x.date===ds);
+    if(d)d.text=text;else DAILY.push({date:ds,text});
+  }
+  localStorage.setItem(DAILY_STORE,JSON.stringify(DAILY));
+  markDirty(DIRTY_DAILY);scheduleSync();
+}
+const CHK_OPEN=/^(\s*)(?:□|☐|-?\s*\[ \])\s*/,CHK_DONE=/^(\s*)(?:☑|✓|✔|■|v\s|V\s|-?\s*\[[xXvV]\])\s*/;
+function lineKind(l){return CHK_DONE.test(l)?'done':CHK_OPEN.test(l)?'open':'text';}
+function lineBody(l){return lineKind(l)==='done'?l.replace(CHK_DONE,'$1'):lineKind(l)==='open'?l.replace(CHK_OPEN,'$1'):l;}
+function toggleDailyLine(ds,i){
+  const lines=dailyText(ds).split('\n');if(i<0||i>=lines.length)return;
+  const l=lines[i],k=lineKind(l);if(k==='text')return;
+  const lead=(l.match(/^\s*/)||[''])[0],body=lineBody(l).trim();
+  lines[i]=lead+(k==='open'?'✓ ':'□ ')+body;
+  setDailyText(ds,lines.join('\n'));
+}
+
+/* ----- 데일리 상세 메모: 화면 ----- */
+let dmemoEdit=null;            // 지금 고치고 있는 날짜
+const dmemoDraft={};           // 고치는 중인 글 (다른 기기 동기화로 화면이 다시 그려져도 안 날아가게)
+function dailyBodyHTML(ds){
+  const text=dailyText(ds);
+  if(!text.trim())return `<div class="dmemo-empty" data-dmemoedit="${ds}">자재·전달사항·체크할 것을 적어두세요. A4 인쇄에도 그대로 나옵니다.</div>`;
+  return text.split('\n').map((l,i)=>{
+    const k=lineKind(l);
+    if(k==='text')return l.trim()?`<div class="dl-text">${esc(l)}</div>`:'<div class="dl-gap"></div>';
+    return `<div class="dl-chk ${k}" data-dmemotoggle="${ds}" data-line="${i}"><span class="dl-box">${k==='done'?'✓':''}</span><span>${esc(lineBody(l).trim())}</span></div>`;
+  }).join('');
+}
+function dailyBoxHTML(ds,title){
+  const editing=dmemoEdit===ds,text=dailyText(ds);
+  let body;
+  if(editing){
+    const v=dmemoDraft[ds]!==undefined?dmemoDraft[ds]:text;
+    body=`<textarea class="dmemo-ta" data-dmemota="${ds}" rows="${Math.min(16,Math.max(6,v.split('\n').length+2))}" placeholder="예)&#10;□ 목공 자재 반입 & 작업 전달&#10;□ 타일 2종 1400*900 확인&#10;MK - 코너각대 묶음, 몰딩 발주">${esc(v)}</textarea>
+      <div class="dmemo-acts"><button data-dmemoins="${ds}">＋ □ 체크 줄</button><span style="flex:1"></span><button data-dmemocancel="${ds}">취소</button><button class="dm-save" data-dmemosave="${ds}">저장</button></div>
+      <div class="dmemo-hint">줄 앞에 □ 를 붙이면 체크 항목이 됩니다 (눌러서 ✓ 완료). 저장하면 시트 '데일리' 탭에 들어가고, A4 인쇄의 이 날 칸에 나옵니다.</div>`;
+  }else body=dailyBodyHTML(ds);
+  return `<div class="dmemo"><div class="dmemo-h"><span>📝 ${esc(title||'상세 메모')}</span>${editing?'':`<button class="dmemo-editbtn" data-dmemoedit="${ds}">${text.trim()?'수정':'적기'}</button>`}</div>${body}</div>`;
+}
+function refreshDaily(){
+  render();
+  if(dayov.classList.contains('show')&&dayov.dataset.mode==='event'&&dayov.dataset.ds)openDay(dayov.dataset.ds);
+}
+document.addEventListener('input',e=>{const ta=e.target.closest&&e.target.closest('[data-dmemota]');if(ta)dmemoDraft[ta.dataset.dmemota]=ta.value;});
+document.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-dmemoedit]');
+  if(ed){e.stopPropagation();dmemoEdit=ed.dataset.dmemoedit;delete dmemoDraft[dmemoEdit];refreshDaily();
+    setTimeout(()=>{const ta=document.querySelector(`#dayov.show [data-dmemota="${dmemoEdit}"]`)||V.querySelector(`[data-dmemota="${dmemoEdit}"]`);if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}},30);return;}
+  const tg=e.target.closest('[data-dmemotoggle]');
+  if(tg){e.stopPropagation();toggleDailyLine(tg.dataset.dmemotoggle,Number(tg.dataset.line));refreshDaily();return;}
+  const sv=e.target.closest('[data-dmemosave]');
+  if(sv){e.stopPropagation();const ds=sv.dataset.dmemosave,ta=sv.closest('.dmemo').querySelector('textarea');
+    setDailyText(ds,ta?ta.value:'');dmemoEdit=null;delete dmemoDraft[ds];refreshDaily();return;}
+  const cc=e.target.closest('[data-dmemocancel]');
+  if(cc){e.stopPropagation();const ds=cc.dataset.dmemocancel;dmemoEdit=null;delete dmemoDraft[ds];refreshDaily();return;}
+  const ins=e.target.closest('[data-dmemoins]');
+  if(ins){e.stopPropagation();const ta=ins.closest('.dmemo').querySelector('textarea');if(!ta)return;
+    const p=ta.selectionStart??ta.value.length,before=ta.value.slice(0,p),add=(before&&!before.endsWith('\n')?'\n':'')+'□ ';
+    ta.setRangeText(add,p,ta.selectionEnd??p,'end');ta.focus();dmemoDraft[ins.dataset.dmemoins]=ta.value;return;}
+});
+
+/* ----- '오늘' 화면 → 날짜를 넘겨볼 수 있는 데일리 화면 ----- */
+let dailyDate=null;   // null = 오늘
+document.addEventListener('click',e=>{const sv=e.target.closest('[data-sview="today"]');if(sv)dailyDate=null;},true);
+V.addEventListener('click',e=>{
+  const g=e.target.closest('[data-dgo]');if(!g)return;e.stopPropagation();
+  const base=dailyDate||todayStr();
+  dailyDate=g.dataset.dgo==='today'?null:addDays(base,g.dataset.dgo==='next'?1:-1);
+  if(dailyDate===todayStr())dailyDate=null;
+  render();
+},true);
+renderToday=function(){
+  const t0=todayStr(),ds=dailyDate||t0,d=new Date(ds+'T12:00:00'),isToday=ds===t0,evs=evOf(ds);
+  let html=scheduleToggleHTML();
+  html+=`<div class="nav"><div class="range">${isToday?'오늘 · ':''}${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})</div><div class="arrows">${isToday?'':'<button class="btn today" data-dgo="today">오늘</button>'}<button class="btn" data-dgo="prev">‹ 전날</button><button class="btn" data-dgo="next">다음날 ›</button></div></div>`;
+  if(!evs.length)html+=`<div class="empty" style="padding:20px 0">${isToday?'오늘':'이 날'} 일정이 없습니다</div>`;
+  evs.forEach(e=>html+=todayCard(e));
+  html+=dailyBoxHTML(ds,(isToday?'오늘':`${d.getMonth()+1}/${d.getDate()}`)+' 상세 메모');
+  if(isToday){
+    const tds=addDays(ds,1),t=new Date(tds+'T12:00:00'),tev=evOf(tds);
+    html+=`<div class="daygroup"><div class="dayhead">내일 · ${t.getMonth()+1}/${t.getDate()} (${DOW[t.getDay()]})</div></div>`;
+    if(!tev.length&&!dailyText(tds).trim())html+=`<div class="empty" style="padding:12px 0">내일 일정이 없습니다</div>`;
+    tev.forEach(e=>html+=todayCard(e));
+    if(dailyText(tds).trim()||dmemoEdit===tds)html+=dailyBoxHTML(tds,'내일 상세 메모');
+  }
+  html+=attentionHTML();
+  V.innerHTML=html;
+};
+
+/* ----- 날짜 팝업(2주·월간에서 날짜 누를 때)에 상세 메모 ----- */
+const _openDayV4=openDay;
+openDay=function(ds){
+  _openDayV4(ds);dayov.dataset.ds=ds;
+  const add=v3el('dayList').querySelector('[data-adddate]');
+  const box=dailyBoxHTML(ds);
+  if(add)add.insertAdjacentHTML('beforebegin',box);else v3el('dayList').insertAdjacentHTML('beforeend',box);
+};
+
+/* ----- 2주 보드: 상세 메모 표시 + 인쇄 버튼 (나머지는 그대로) ----- */
+const _renderBoardV4=renderBoard;
+renderBoard=function(){
+  _renderBoardV4();
+  V.querySelectorAll('.bcell[data-date]').forEach(c=>{
+    const t=dailyText(c.dataset.date);if(!t.trim())return;
+    const n=t.split('\n').filter(l=>l.trim()).length;
+    c.insertAdjacentHTML('beforeend',`<div class="bmore bdaily" data-day="${c.dataset.date}">📝 메모 ${n}줄</div>`);
+  });
+  const ar=V.querySelector('.nav .arrows');
+  if(ar)ar.insertAdjacentHTML('afterbegin','<button class="btn" data-openprint="1">🖨 A4 인쇄</button>');
+};
+
+/* ----- A4 2주 인쇄 (엑셀 양식과 같은 모양) ----- */
+document.body.insertAdjacentHTML('beforeend','<div id="printView"></div>');
+const PV=v3el('printView');
+let printBase=null,printHidePast=localStorage.getItem('smh_print_hidepast')!=='0';
+const PRINT_GRAY_KINDS=['발주','자재','배송'];   // 시간 없는 이 분류는 회색 줄(약속·발주)에
+function mondayOf(ds){const d=new Date(ds+'T12:00:00');return addDays(ds,-((d.getDay()+6)%7));}
+function pvLabel(e){return (e.site||'(제목없음)')+(e.desc?' · '+e.desc:'');}
+function pvSub(e){return e.memo?`<div class="pv-sub">${esc(e.memo)}</div>`:'';}
+function pvDailyHTML(ds){
+  const text=dailyText(ds);if(!text.trim())return '';
+  return text.split('\n').map(l=>{
+    const k=lineKind(l);
+    if(k==='text')return l.trim()?`<div class="pv-l">${esc(l)}</div>`:'<div class="pv-gap"></div>';
+    return `<div class="pv-l${k==='done'?' done':''}">${esc((l.match(/^\s*/)||[''])[0])}${k==='done'?'✓':'□'} ${esc(lineBody(l).trim())}</div>`;
+  }).join('');
+}
+function isTimed(e){return eventMode(e)==='time'&&!!e.time;}
+function pvTop(ds){
+  const evs=evOf(ds).filter(e=>!isTimed(e)&&!PRINT_GRAY_KINDS.includes(e.kind));
+  const a=evs.map(e=>{const done=e.status==='완료';return `<div class="pv-l${done?' done':''}">${esc(pvLabel(e))}${e.date!==eventEnd(e)?' ↔':''}${done?' ✓':''}</div>${pvSub(e)}`;}).join('');
+  const b=pvDailyHTML(ds);
+  return a+(a&&b?'<div class="pv-sep"></div>':'')+b;
+}
+function pvGray(ds){
+  const evs=evOf(ds);
+  const timed=evs.filter(isTimed).map(e=>`<div class="pv-l red${e.status==='완료'?' done':''}">@ ${esc(e.time)}${e.endTime?'–'+esc(e.endTime):''} ${esc(pvLabel(e))}${e.status==='완료'?' ✓':''}</div>${pvSub(e)}`).join('');
+  const order=evs.filter(e=>!isTimed(e)&&PRINT_GRAY_KINDS.includes(e.kind)).map(e=>`<div class="pv-l${e.status==='완료'?' done':''}">${e.status==='완료'?'✓':'□'} ${esc(pvLabel(e))}</div>${pvSub(e)}`).join('');
+  return timed+order;
+}
+function pvBottom(mon){
+  const todos=TODOS.filter(t=>!t.done&&!todoMoved(t)&&t.state!=='보류');
+  const memos=[...weekMemos(wkKey(new Date(mon+'T12:00:00'))),...weekMemos(wkKey(new Date(addDays(mon,7)+'T12:00:00')))]
+    .filter((e,i,a)=>e.status!=='완료'&&a.findIndex(x=>x.id===e.id)===i);
+  let h='';
+  if(memos.length)h+=`<div class="pv-sec">날짜 미정 메모</div>`+memos.map(e=>`<div class="pv-item"><div class="pv-l">□ ${esc(pvLabel(e))}</div>${pvSub(e)}</div>`).join('');
+  if(todos.length)h+=`<div class="pv-sec"${memos.length?' style="margin-top:1.2mm"':''}>할 일</div>`+todos.map(t=>{const subs=(t.sub||[]).filter(Boolean);return `<div class="pv-item"><div class="pv-l">□ ${esc(t.text||'')}${t.site&&!String(t.text||'').includes(t.site)?' ('+esc(t.site)+')':''}</div>${subs.length?`<div class="pv-sub">${subs.map(s=>'□ '+esc(s)).join('  ')}</div>`:''}</div>`;}).join('');
+  return `<div class="pv-cols">${h}</div>`;
+}
+function renderPrint(){
+  const t0=todayStr(),mon=printBase||mondayOf(t0);
+  const days=w=>[0,1,2,3,4,5,6].map(i=>addDays(mon,w*7+i));
+  let rows='';
+  for(let w=0;w<2;w++){
+    const ds7=days(w),hide=ds=>printHidePast&&ds<t0;
+    rows+=`<tr class="pv-h"><td></td>${ds7.map((ds,i)=>{const d=new Date(ds+'T12:00:00');
+      const cls=[i===5?'sat':i===6?'sun':'',ds===t0?'today':'',hide(ds)?'past':''].filter(Boolean).join(' ');
+      return `<td class="${cls}">${hide(ds)?'':`${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})`}</td>`;}).join('')}</tr>`;
+    rows+=`<tr class="pv-top"><td class="pv-lab"></td>${ds7.map(ds=>`<td class="pv-day" data-pvday="${ds}">${hide(ds)?'':pvTop(ds)}</td>`).join('')}</tr>`;
+    rows+=`<tr class="pv-gray"><td class="pv-lab"></td>${ds7.map(ds=>`<td class="pv-day" data-pvday="${ds}">${hide(ds)?'':pvGray(ds)}</td>`).join('')}</tr>`;
+    for(let k=0;k<3;k++)rows+=`<tr class="pv-memo${k===0?' first':''}${k===2?' last':''}">${k===0?'<td class="pv-lab" rowspan="3">메모</td>':''}${'<td></td>'.repeat(7)}</tr>`;
+  }
+  rows+=`<tr class="pv-bottom"><td colspan="5">${pvBottom(mon)}</td><td></td><td></td><td></td></tr>`;
+  const end=addDays(mon,13);
+  PV.innerHTML=`<div class="pv-bar">
+      <button data-pvnav="-7">‹ 이전 주</button><button data-pvnav="0">이번 주</button><button data-pvnav="7">다음 주 ›</button>
+      <span style="margin:0 6px">${shortDate(mon)} – ${shortDate(end)}</span>
+      <label><input type="checkbox" id="pvHidePast"${printHidePast?' checked':''}>지난 날짜 비우기</label>
+      <span style="flex:1"></span>
+      <button class="pv-go" data-pvprint="1">🖨 인쇄하기</button><button data-pvclose="1">닫기</button>
+      <div class="pv-hint">날짜 칸을 누르면 그날 일정·상세 메모를 고칠 수 있어요 · 인쇄 창에서 용지는 A4, 방향은 가로로 선택하세요</div>
+    </div>
+    <div class="pv-paper"><div class="pv-page"><table class="pv-t"><colgroup><col style="width:7mm">${'<col>'.repeat(7)}</colgroup>${rows}</table></div></div>`;
+  fitPrint();
+}
+function fitPrint(){
+  const page=PV.querySelector('.pv-page');if(!page)return;
+  page.style.transform='';
+  const mm=96/25.4,maxH=198*mm;
+  const fits=s=>{page.style.width=(285/s)+'mm';return page.offsetHeight*s<=maxH;};
+  if(fits(1)){page.style.width='285mm';return;}
+  let lo=0.3,hi=1;               // 한 장에 들어가는 가장 큰 배율을 찾음 (넓히면 줄바꿈이 줄어 높이도 변하므로 몇 번 재봄)
+  for(let i=0;i<10;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}
+  fits(lo);page.style.transform=`scale(${lo})`;
+}
+function openPrint(){
+  printBase=mondayOf(fmt(cur));if(printBase<mondayOf(todayStr())&&wkKey(cur)===wkKey(new Date()))printBase=mondayOf(todayStr());
+  document.body.classList.add('printing');renderPrint();PV.scrollTop=0;
+}
+function closePrint(){document.body.classList.remove('printing');PV.innerHTML='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-openprint]');if(b){e.stopPropagation();openPrint();}},true);
+PV.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-pvnav]');
+  if(nav){const n=Number(nav.dataset.pvnav);printBase=n===0?mondayOf(todayStr()):addDays(printBase||mondayOf(todayStr()),n);renderPrint();return;}
+  if(e.target.closest('[data-pvprint]')){fitPrint();window.print();return;}
+  if(e.target.closest('[data-pvclose]')){closePrint();return;}
+  const day=e.target.closest('[data-pvday]');if(day){openDay(day.dataset.pvday);return;}
+});
+PV.addEventListener('change',e=>{if(e.target.id==='pvHidePast'){printHidePast=e.target.checked;localStorage.setItem('smh_print_hidepast',printHidePast?'1':'0');renderPrint();}});
+/* 앱 어디서든 내용이 바뀌어 화면을 다시 그리면 인쇄 화면도 다시 그림 */
+const _renderV5=render;
+render=function(){const r=_renderV5.apply(this,arguments);if(document.body.classList.contains('printing'))renderPrint();return r;};
+
+
+/* ----- 시간 입력: 시계 모양 대신 숫자 키패드 -----
+ * 1430 → 14:30, 930 → 9:30, 9 → 09:00 처럼 숫자만 누르면 된다. 콜론(:)은 자동으로 들어간다.
+ * 앱의 다른 코드는 그대로 "14:30" 형식 값을 읽는다 (value를 읽을 때 항상 HH:MM으로 맞춰서 줌). */
+function normTimeInput(s){
+  s=String(s||'').trim();if(!s)return '';
+  let h,m;
+  const c=s.match(/^(\d{1,2})\s*:\s*(\d{1,2})$/);
+  if(c){h=+c[1];m=+c[2];}
+  else{const d=s.replace(/\D/g,'');if(!d)return '';
+    if(d.length<=2){h=+d;m=0;}else if(d.length===3){h=+d[0];m=+d.slice(1);}else{h=+d.slice(0,2);m=+d.slice(2,4);}}
+  if(!(h>=0&&h<=23&&m>=0&&m<=59))return '';
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+function liveTimeText(raw){   // 누르는 대로: 9 → 9, 93 → 93, 930 → 9:30, 1430 → 14:30
+  const d=String(raw||'').replace(/\D/g,'').slice(0,4);
+  return d.length<=2?d:d.slice(0,d.length-2)+':'+d.slice(-2);
+}
+(function(){
+  const desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+  document.querySelectorAll('input[type="time"]').forEach(el=>{
+    el.type='text';
+    el.setAttribute('inputmode','numeric');
+    el.setAttribute('autocomplete','off');
+    el.setAttribute('maxlength','5');
+    if(!el.placeholder)el.placeholder='숫자만 (예: 1430)';
+    el.classList.add('time-num');
+    Object.defineProperty(el,'value',{configurable:true,
+      get(){return normTimeInput(desc.get.call(el));},          // 앱은 항상 "14:30" 형식으로 받음
+      set(v){desc.set.call(el,v==null?'':String(v));}});
+    el.addEventListener('input',()=>{
+      desc.set.call(el,liveTimeText(desc.get.call(el)));el.classList.remove('time-bad');
+    });
+    el.addEventListener('blur',()=>{
+      const raw=desc.get.call(el),n=normTimeInput(raw);
+      if(raw.trim()&&!n){el.classList.add('time-bad');return;}   // 25:00 같은 잘못된 시간은 빨간 테두리
+      el.classList.remove('time-bad');desc.set.call(el,n);
+    });
+    el.addEventListener('focus',()=>{setTimeout(()=>{try{el.select();}catch(e){}},0);});   // 누르면 전체 선택 → 바로 새로 입력
+  });
+})();
 
 render();
 syncFromSheet();
